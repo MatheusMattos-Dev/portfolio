@@ -118,8 +118,8 @@ h4 {
 }
 
 /* Convite final: o fundo leve atrás do conteúdo. Uma malha de pontos que aparece em volta do celular e some
-   para o lado do texto, e os anéis em volta do aparelho, que somem com a distância. Tudo parado e sem
-   desfoque: não custa nada por quadro. */
+   para o lado do texto. Parada e sem desfoque: não custa nada por quadro. (Anéis em volta do celular
+   foram testados e recusados em 29/11: passavam por trás do texto.) */
 .convite-pontos {
   background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.6px);
   background-size: 22px 22px;
@@ -132,11 +132,6 @@ h4 {
     -webkit-mask-image: radial-gradient(ellipse 52% 92% at 79% 50%, #000 18%, transparent 100%);
     mask-image: radial-gradient(ellipse 52% 92% at 79% 50%, #000 18%, transparent 100%);
   }
-}
-
-.convite-aneis {
-  -webkit-mask-image: radial-gradient(circle, #000 34%, transparent 71%);
-  mask-image: radial-gradient(circle, #000 34%, transparent 71%);
 }
 
 /* ==========================================================================

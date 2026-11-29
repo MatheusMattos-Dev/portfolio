@@ -1157,8 +1157,11 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
       if (hits(b, who[0] - rr, who[1] - rr, who[0] + rr, who[1] + rr)) score += 10;
       // feixe da origem até quem buscou
       if (side ? hits(b, who[0] - 150, who[1] - 8, who[0], who[1] + 8) : hits(b, who[0] - 8, who[1] - 150, who[0] + 8, who[1])) score += 6;
-      // feixes da cidade até os cartões
-      if (side ? hits(b, pin[0], pin[1] - 9, pin[0] + 160, pin[1] + 9) : hits(b, pin[0] - 9, pin[1], pin[0] + 9, pin[1] + 160)) score += 8;
+      // feixes da cidade até os cartões. Lado a lado eles saem na horizontal, e o nome logo abaixo ou acima do pino
+      // passa perto sem encostar: ali conta o texto (sem a margem de cima e de baixo da caixa) contra o fio do feixe.
+      // Com a margem, um disco pouco menor que 262 px de raio já tirava o nome de baixo do pino e o jogava em cima
+      // de quem buscou.
+      if (side ? hits([b[0], b[1] + 3, b[2], b[3] - 3], pin[0], pin[1] - 7, pin[0] + 160, pin[1] + 7) : hits(b, pin[0] - 9, pin[1], pin[0] + 9, pin[1] + 160)) score += 8;
       // arco do sinal entre quem buscou e a cidade
       const mx = (who[0] + pin[0]) / 2, my = Math.min(who[1], pin[1]) - 6;
       if (hits(b, mx - 8, my - 8, mx + 8, my + 8)) score += 3;

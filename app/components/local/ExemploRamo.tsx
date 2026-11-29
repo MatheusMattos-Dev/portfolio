@@ -11,8 +11,8 @@ import { clients, examples, whatsappNumber } from "@/app/data/local";
  * (ela rola na tela, com o endereço na barra do navegador), o título acompanha ("…a da sua oficina.")
  * e a mensagem do WhatsApp já sai escrita com o ramo.
  *
- * Um bloco escuro nos dois temas, com um fundo leve e parado (pontos que somem longe do celular e
- * anéis finos em volta dele): quem aparece é o celular.
+ * Um bloco escuro nos dois temas, com um fundo leve e parado (uma malha de pontos que some longe do
+ * celular): quem aparece é o celular.
  * Sozinho, passa pelos ramos devagar (só na tela e sem "reduzir movimento"); o primeiro toque para.
  * Sem JS, aparece o primeiro ramo e o botão leva a mensagem dele.
  */
@@ -253,16 +253,8 @@ export default function ExemploRamo() {
 
         {/* o celular: um aparelho só; o que troca é a página aberta nele */}
         <div className="order-2 min-w-0 self-center lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="relative mx-auto w-[212px] sm:w-[240px] lg:w-[292px]">
-            {/* anéis finos em volta do aparelho, como o sinal que sai da página; ficam atrás de tudo e somem com a distância */}
-            <div aria-hidden className="convite-aneis pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[330%] max-w-none -translate-x-1/2 -translate-y-1/2">
-              <span className="absolute inset-[27.5%] rounded-full border border-primary-color/[0.22]" />
-              <span className="absolute inset-[18.5%] rounded-full border border-primary-color/[0.16]" />
-              <span className="absolute inset-[9.5%] rounded-full border border-primary-color/[0.11]" />
-              <span className="absolute inset-0 rounded-full border border-primary-color/[0.07]" />
-            </div>
           <div className="animate-flutua motion-reduce:animate-none [overflow-anchor:none]">
-            <PhoneReal host={paginas[atual].host} topo={r.topo} claro={r.claro} className="w-full">
+            <PhoneReal host={paginas[atual].host} topo={r.topo} claro={r.claro} className="mx-auto w-[212px] sm:w-[240px] lg:w-[292px]">
               {ramos.map(
                 (x, i) =>
                   vistos.includes(i) && (
@@ -284,7 +276,6 @@ export default function ExemploRamo() {
                   )
               )}
             </PhoneReal>
-          </div>
           </div>
           {/* todas as legendas, invisíveis, na mesma célula: a maior define a altura e o bloco não pula ao trocar de ramo */}
           <p className="mx-auto mt-7 grid max-w-[320px] text-center text-sm leading-snug text-zinc-300">

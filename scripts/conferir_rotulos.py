@@ -45,7 +45,7 @@ JS = """({ cidades, busca, centros }) => {
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const LADOS = ['left', 'right', 'below', 'above', 'bl', 'br', 'al', 'ar'];
   // nome, raio do disco e modo, como o motor recebe em setLayout
-  const telas = [['1440', 266, 'side'], ['1024', 226, 'side'], ['768', 191.4, 'stack'], ['390', 155.7, 'stack'], ['360', 142.7, 'stack'], ['320', 125.3, 'stack']];
+  const telas = [['1440', 250, 'side'], ['1024', 190.8, 'side'], ['768', 191.4, 'stack'], ['390', 155.7, 'stack'], ['360', 142.7, 'stack'], ['320', 125.3, 'stack']];
   const medidas = {};
   const largura = (nome, fs) => { const k = nome + fs; if (!(k in medidas)) { cv.font = `500 ${fs}px ${fam}`; medidas[k] = cv.measureText(nome).width; } return medidas[k]; };
   const caixa = (x, y, lado, gap, half, fs) => {

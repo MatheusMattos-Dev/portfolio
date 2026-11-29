@@ -491,15 +491,16 @@ export default function LeadGlobe() {
 
         {/* O globo: o canvas desenha o disco aqui dentro */}
         <div ref={disk} data-terra={terraOn ? "on" : "off"} className="relative mx-auto aspect-square w-full max-w-[440px] lg:max-w-[560px]">
-          {/* O disco: corpo e brilho atrás do canvas, sombra e aro na frente. O motor lê o tamanho daqui. */}
-          <div ref={lens} aria-hidden className="globe-body absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
+          {/* O disco: corpo e brilho atrás do canvas, sombra e aro na frente. O motor lê o tamanho daqui.
+              No computador ele fica 30 px para dentro da caixa: é o respiro entre o planeta e os cartões dos lados. */}
+          <div ref={lens} aria-hidden className="globe-body absolute inset-[6.5%] -z-20 rounded-full lg:inset-[30px]" />
           {/* O halo azul da atmosfera, em volta do planeta visto de longe (a opacidade vem de --atmo) */}
-          <div aria-hidden className="globe-atmo pointer-events-none absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
+          <div aria-hidden className="globe-atmo pointer-events-none absolute inset-[6.5%] -z-20 rounded-full lg:inset-[30px]" />
           {/* A imagem do planeta (WebGL), entre o corpo do disco e o desenho; começa invisível. O próprio desenho já é um disco. */}
-          <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] lg:inset-[14px]">
+          <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] lg:inset-[30px]">
             <canvas ref={terra} className="block h-full w-full" style={{ opacity: 0 }} />
           </div>
-          <div aria-hidden className="globe-shade pointer-events-none absolute inset-[6.5%] rounded-full lg:inset-[14px]" />
+          <div aria-hidden className="globe-shade pointer-events-none absolute inset-[6.5%] rounded-full lg:inset-[30px]" />
           <span
             ref={placeEl}
             aria-hidden
