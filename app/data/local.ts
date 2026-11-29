@@ -1,5 +1,5 @@
 /**
- * Páginas para negócios locais: clientes, exemplos, números e depoimentos.
+ * Páginas para negócios locais: clientes, exemplos e números.
  *
  * Regra: só entra o que é verdade e foi conferido. Clientes são quem pagou.
  * Exemplos são páginas montadas para apresentar a ideia ao negócio, ainda sem
@@ -329,70 +329,5 @@ export const steps = [
   {
     title: "No Google",
     text: "Cadastro a página no Google, ligo ao seu perfil no Maps e no Instagram e acompanho os cliques. Ajustes nos 30 primeiros dias por minha conta.",
-  },
-];
-
-export type Quote = {
-  /** Nome dos prints em public/projects/locais (o mesmo do cliente). */
-  slug: string;
-  text: string;
-  name: string;
-  business: string;
-  city: string;
-  /** Nota e número de avaliações do negócio no Google, na data da pesquisa do lead. */
-  rating: string;
-  reviews: number;
-  /** Dia em que a mensagem chegou no WhatsApp. */
-  date: string;
-  initials: string;
-  color: string;
-  /** Foto de perfil, como aparece no WhatsApp: o logo do negócio, ou o retrato de quem não tem logo. */
-  avatar?: string;
-  url: string;
-};
-
-/** Frases que os clientes mandaram no WhatsApp (uso autorizado pelo Matheus). */
-export const quotes: Quote[] = [
-  {
-    slug: "trn",
-    text: "O restante tá excelente, bem transparente e limpo. Menos é mais.",
-    name: "TRN Autocar",
-    business: "Oficina mecânica",
-    city: "Alegrete",
-    rating: "5,0",
-    reviews: 30,
-    date: "05/11/2026",
-    initials: "TRN",
-    color: "#F07028",
-    avatar: "/projects/locais/avatar-trn.webp",
-    url: "https://www.trnautocar.com.br/",
-  },
-  {
-    slug: "fagundes",
-    text: "Seu serviço ficou excelente.",
-    name: "Fagundes Manutenção",
-    business: "Elétrica e caça-vazamentos",
-    city: "Alegrete",
-    rating: "5,0",
-    reviews: 75,
-    date: "30/10/2026",
-    initials: "F",
-    color: "#E8622C",
-    avatar: "/projects/locais/avatar-fagundes.webp",
-    url: "https://www.fagundesmanutencao.com.br/",
-  },
-  {
-    slug: "val",
-    text: "Que lindo que ficou!",
-    name: "Val Santos",
-    business: "Val Mega Hair",
-    city: "São Borja",
-    rating: "5,0",
-    reviews: 21,
-    date: "05/11/2026",
-    initials: "VS",
-    color: "#B8925A",
-    avatar: "/projects/locais/avatar-val.webp",
-    url: "https://val-mega-hair-demo.vercel.app/",
   },
 ];

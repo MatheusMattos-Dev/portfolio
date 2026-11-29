@@ -63,11 +63,6 @@ module.exports = {
           from: { transform: "translateY(0)" },
           to: { transform: "translateY(-50%)" },
         },
-        // Barra de tempo dos depoimentos (como nos stories).
-        encher: {
-          from: { transform: "scaleX(0)" },
-          to: { transform: "scaleX(1)" },
-        },
         // Palavra que troca dentro de um título.
         troca: {
           from: { opacity: "0", transform: "translateY(0.35em)" },
@@ -82,7 +77,6 @@ module.exports = {
         // Espera a página "abrir" antes do toque; sem preenchimento para trás, o anel não aparece antes da hora.
         tap: "tap 0.75s ease-out 0.95s forwards",
         parede: "parede 60s linear infinite",
-        encher: "encher 6.5s linear forwards",
         troca: "troca 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },

@@ -4,9 +4,8 @@ import { Slide } from "@/app/animation/Slide";
 import SiteCard, { SiteMedia } from "./SiteCard";
 import Steps from "./Steps";
 import Counter from "./Counter";
-import QuoteStage from "./QuoteStage";
 import ExemploRamo from "./ExemploRamo";
-import { clients, examples, quotes, stats, whatsappLink } from "@/app/data/local";
+import { clients, examples, stats, whatsappLink } from "@/app/data/local";
 
 const niches = [
   "Contabilidade",
@@ -183,19 +182,6 @@ export default function LocalWork() {
           <SectionTitle kicker="Como funciona" title="Do exemplo ao Google, em quatro passos" />
         </Slide>
         <Steps />
-      </section>
-
-      <section className="mt-32">
-        <Slide>
-          <SectionTitle
-            kicker="Depoimentos"
-            title="O que eles me mandaram no WhatsApp"
-            text="Mensagens de quem recebeu a página, com a nota de cada negócio no Google."
-          />
-        </Slide>
-        <Slide>
-          <QuoteStage quotes={quotes} />
-        </Slide>
       </section>
 
       <section className="mt-32">
