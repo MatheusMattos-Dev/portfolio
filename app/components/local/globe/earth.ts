@@ -18,6 +18,13 @@
 const SUL = [-78, -30, 0, -54];
 const RS = [-61.5, -46.5, -24, -36.5];
 
+/** O meio da caixa do RS como direção no mundo (x, y, z): o céu fica limpo em volta do destino do mergulho. */
+const ALVO = (() => {
+  const lon = ((RS[0] + RS[1]) / 2) * (Math.PI / 180);
+  const lat = ((RS[2] + RS[3]) / 2) * (Math.PI / 180);
+  return [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)].map((v) => v.toFixed(4)).join(", ");
+})();
+
 const VERSAO = "1"; // muda quando as texturas mudarem (elas são servidas com cache longo)
 
 export type Earth = {
@@ -52,6 +59,7 @@ uniform float uTime;
 out vec4 o;
 const float PI = 3.141592653589793;
 const vec3 SOL = vec3(-0.46, 0.52, 0.72); // de cima, à esquerda, um pouco de frente (espaço da tela)
+const vec3 ALVO = vec3(${ALVO}); // o meio do RS, no mundo
 
 float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float ruido(vec3 x) {
@@ -60,7 +68,7 @@ float ruido(vec3 x) {
   return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
              mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
 }
-float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * ruido(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
+float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * ruido(p); p = p * 2.03 + 7.1; a *= 0.5; } return s; }
 /** 1 dentro da caixa da textura, caindo a 0 perto da borda. */
 float caixa(vec2 uv) { vec2 d = min(uv, 1.0 - uv); return smoothstep(0.0, 0.04, d.x) * smoothstep(0.0, 0.04, d.y); }
 
@@ -92,10 +100,14 @@ void main() {
 
   // nuvens só de longe: um ruído em camadas que anda devagar em volta do planeta
   if (uCloud > 0.003) {
+    // dois ruídos em camadas (um entorta o outro): barato o bastante para qualquer celular
     vec3 pn = n * 2.6 + vec3(uTime * 0.012, 0.0, uTime * 0.007);
-    float d = fbm(pn + 1.7 * vec3(fbm(pn * 1.6 + 3.1), fbm(pn * 1.6 - 5.2), 0.0));
+    float w = fbm(pn * 1.6 + 3.1);
+    float d = fbm(pn + 1.7 * vec3(w, 0.7 * w + 0.15, 0.0));
     float faixa = 0.75 + 0.25 * cos(lat * 4.0); // mais nuvem no equador e nas latitudes médias
-    float nuvem = smoothstep(0.5, 0.74, d * faixa + 0.08);
+    float nuvem = smoothstep(0.5, 0.72, d * faixa + 0.03);
+    // céu limpo em volta do destino: sem nuvem em cima do Brasil na hora do mergulho (limpo até 28 graus do RS, cheio a partir de 46)
+    nuvem *= 1.0 - smoothstep(0.695, 0.883, dot(n, ALVO));
     cor = mix(cor, vec3(0.97, 0.98, 1.0), nuvem * uCloud);
     mar *= 1.0 - nuvem * uCloud;
   }
@@ -263,7 +275,7 @@ export function createEarth(canvas: HTMLCanvasElement, opts: { small: boolean })
       gl.uniform1f(u.hasM, tem[1] ? 1 : 0);
       gl.uniform1f(u.hasG, tem[2] ? 1 : 0);
       gl.uniform1f(u.far, 1 - sstep(s, 1.6, 4));
-      gl.uniform1f(u.cloud, (1 - sstep(s, 1.05, 1.9)) * 0.72); // as nuvens somem logo no começo do mergulho
+      gl.uniform1f(u.cloud, (1 - sstep(s, 1.03, 1.6)) * 0.62); // as nuvens somem logo no começo do mergulho
       gl.uniform1f(u.time, T);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },

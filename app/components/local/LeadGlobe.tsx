@@ -112,6 +112,8 @@ export default function LeadGlobe() {
   const [near, setNear] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [onScreen, setOnScreen] = useState(false);
+  /** A imagem do planeta já está no disco: muda a sombra e o aro (data-terra) e liga o halo da atmosfera. */
+  const [terraOn, setTerraOn] = useState(false);
 
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -127,6 +129,7 @@ export default function LeadGlobe() {
 
   const globe = useRef<Globe | null>(null);
   const earth = useRef<Earth | null>(null);
+  const atmo = useRef("");
   const clock = useRef(0);
   const shown = useRef<Shown>(view);
   const frozen = useRef(false);
@@ -145,6 +148,16 @@ export default function LeadGlobe() {
     if (coord) {
       const s = `${dms(v.lat, "N", "S")} ${dms(wrapLon(v.lon), "L", "O")} · ${Math.round(v.zoom)}×`;
       if (coord.textContent !== s) coord.textContent = s;
+    }
+    // O halo da atmosfera: inteiro com o planeta de longe, some no mergulho (o mesmo intervalo do motor: zoom 1,6 a 4).
+    const dk = disk.current;
+    if (dk) {
+      const u = Math.min(1, Math.max(0, (v.zoom - 1.6) / 2.4));
+      const k = ((earth.current ? earth.current.mix() : 0) * (1 - u * u * (3 - 2 * u))).toFixed(3);
+      if (k !== atmo.current) {
+        atmo.current = k;
+        dk.style.setProperty("--atmo", k);
+      }
     }
   }, []);
 
@@ -257,11 +270,11 @@ export default function LeadGlobe() {
           g.setEarth(e);
           // Uma textura chegou (ou o contexto caiu): redesenha até a entrada terminar, mesmo com a animação parada.
           e.onChange = () => {
+            setTerraOn(e.ready());
             cancelAnimationFrame(apagando);
             const passo = () => {
               paint();
-              const m = e.mix();
-              if (m > 0 && m < 1) apagando = requestAnimationFrame(passo);
+              if (e.ready() && e.mix() < 1) apagando = requestAnimationFrame(passo);
             };
             passo();
           };
@@ -295,6 +308,7 @@ export default function LeadGlobe() {
         g.setEarth(null);
         earth.current?.destroy();
         earth.current = null;
+        setTerraOn(false);
       };
     });
     return () => {
@@ -471,9 +485,11 @@ export default function LeadGlobe() {
         </div>
 
         {/* O globo: o canvas desenha o disco aqui dentro */}
-        <div ref={disk} className="relative mx-auto aspect-square w-full max-w-[440px] lg:max-w-[560px]">
+        <div ref={disk} data-terra={terraOn ? "on" : "off"} className="relative mx-auto aspect-square w-full max-w-[440px] lg:max-w-[560px]">
           {/* O disco: corpo e brilho atrás do canvas, sombra e aro na frente. O motor lê o tamanho daqui. */}
           <div ref={lens} aria-hidden className="globe-body absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
+          {/* O halo azul da atmosfera, em volta do planeta visto de longe (a opacidade vem de --atmo) */}
+          <div aria-hidden className="globe-atmo pointer-events-none absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
           {/* A imagem do planeta (WebGL), entre o corpo do disco e o desenho; começa invisível */}
           <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] overflow-hidden rounded-full lg:inset-[14px]">
             <canvas ref={terra} className="block h-full w-full" style={{ opacity: 0 }} />

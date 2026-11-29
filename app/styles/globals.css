@@ -68,6 +68,30 @@ h4 {
     radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.13) 80%, rgba(0, 0, 0, 0.42) 100%);
 }
 
+/* Com a imagem do planeta no disco (data-terra="on"), o disco deixa de ser um vidro sobre a página.
+   De longe ele é a Terra no espaço, com o halo azul da atmosfera; de perto volta a ser a lente, com o
+   brilho verde. --atmo vai de 0 (lente) a 1 (planeta inteiro) e é posto pelo LeadGlobe a cada quadro.
+   A sombra da borda é a do tema escuro nos dois temas: o fundo do disco é o espaço, não a página. */
+.globe-atmo {
+  opacity: var(--atmo, 0);
+  box-shadow:
+    0 0 22px 3px rgba(125, 180, 255, 0.5),
+    0 0 90px 16px rgba(64, 132, 255, 0.22);
+}
+
+[data-terra="on"] .globe-body {
+  background: #04070b;
+  opacity: calc(1 - var(--atmo, 0));
+}
+
+[data-terra="on"] .globe-shade {
+  border-color: rgba(51, 224, 146, 0.42);
+  border-color: color-mix(in srgb, rgba(165, 205, 255, 0.4) calc(var(--atmo, 0) * 100%), rgba(51, 224, 146, 0.42));
+  background:
+    radial-gradient(circle at 29% 25%, rgba(255, 255, 255, 0.075), transparent 38%),
+    radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.13) 80%, rgba(0, 0, 0, 0.42) 100%);
+}
+
 /* ==========================================================================
    Acessibilidade: respeitar "reduzir movimento" do sistema operacional
    ========================================================================== */

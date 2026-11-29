@@ -588,7 +588,7 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
     c.closePath();
     // De longe o estado é uma mancha verde no planeta; de perto, um contorno sobre os pontos
     // (ou, com a imagem do planeta, um véu verde bem leve sobre o relevo).
-    c.globalAlpha = lerp(lerp(0.92, 0.8, E), lerp(0.09, 0.13, E), sstep(S, 2.2, 7)) * edge;
+    c.globalAlpha = lerp(lerp(0.92, 0.86, E), lerp(0.09, 0.13, E), sstep(S, lerp(2.2, 1.5, E), 7)) * edge;
     c.fillStyle = P.rs;
     c.fill();
     const la = sstep(S, 2.6, 5.5);
@@ -933,6 +933,7 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
         // batida leve em todas: estão no ar
         const beat = (T / 2.6 + q * 0.19) % 1;
         ring(px, py, (5.5 + 7 * beat) * unitPx, P.pin, (1 - beat) * 0.34 * pinsOn, 1);
+        if (E > 0.01) dot(px, py, 5.6 * sc, `rgb(${P.halo})`, 0.5 * E);
         dot(px, py, 6.4 * sc, P.pin, 0.24);
         dot(px, py, 3.5 * sc, P.pin, 1);
         dot(px, py, 1.25 * sc, on ? "#ffffff" : P.pinCore, 1);
@@ -1035,42 +1036,61 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
 
     /* 6. feixes entre o mapa e a interface */
     if (active >= 0) {
-      const out = 1 - sstep(tau, J.leave, TJ);
-      const flow = (T * 0.9) % 1;
-      // origem -> quem buscou
-      const a1 = sstep(tau, J.source, J.source + 0.45);
-      if (a1 > 0.01) {
-        const fade = 1 - sstep(tau, J.page + 0.2, J.page + 0.9) * 0.7;
-        curve(L.src[0], L.src[1], personX, personY, bend);
-        stroke(0, easeOut(a1), srcCol, 0.85 * fade * out, 1.4 * unitPx);
-        if (a1 >= 1 && tau < J.page) {
-          bez(flow);
-          dot(bx, by, 2.3 * unitPx, srcCol, 0.9 * Math.sin(Math.PI * flow));
+      const feixes = (beam: string, col: string) => {
+        const out = 1 - sstep(tau, J.leave, TJ);
+        const flow = (T * 0.9) % 1;
+        // origem -> quem buscou
+        const a1 = sstep(tau, J.source, J.source + 0.45);
+        if (a1 > 0.01) {
+          const fade = 1 - sstep(tau, J.page + 0.2, J.page + 0.9) * 0.7;
+          curve(L.src[0], L.src[1], personX, personY, bend);
+          stroke(0, easeOut(a1), col, 0.85 * fade * out, 1.4 * unitPx);
+          if (a1 >= 1 && tau < J.page) {
+            bez(flow);
+            dot(bx, by, 2.3 * unitPx, col, 0.9 * Math.sin(Math.PI * flow));
+          }
+          dot(L.src[0], L.src[1], 3 * unitPx, col, fade * out);
         }
-        dot(L.src[0], L.src[1], 3 * unitPx, srcCol, fade * out);
-      }
-      // cidade -> página
-      const a2 = sstep(tau, J.page, J.page + 0.4);
-      if (a2 > 0.01) {
-        curve(pinX, pinY, L.page[0], L.page[1], bend);
-        stroke(0, easeOut(a2), P.beam, 0.9 * out, 1.5 * unitPx);
-        dot(L.page[0], L.page[1], 3 * unitPx * a2, P.beam, out);
-        if (a2 >= 1 && tau < J.message) {
-          bez(flow);
-          dot(bx, by, 2.3 * unitPx, "#ffffff", 0.85 * Math.sin(Math.PI * flow) * out);
+        // cidade -> página
+        const a2 = sstep(tau, J.page, J.page + 0.4);
+        if (a2 > 0.01) {
+          curve(pinX, pinY, L.page[0], L.page[1], bend);
+          stroke(0, easeOut(a2), beam, 0.9 * out, 1.5 * unitPx);
+          dot(L.page[0], L.page[1], 3 * unitPx * a2, beam, out);
+          if (a2 >= 1 && tau < J.message) {
+            bez(flow);
+            dot(bx, by, 2.3 * unitPx, "#ffffff", 0.85 * Math.sin(Math.PI * flow) * out);
+          }
         }
-      }
-      // cidade -> WhatsApp
-      const a3 = sstep(tau, J.message, J.message + 0.35);
-      if (a3 > 0.01) {
-        curve(pinX, pinY, L.wa[0], L.wa[1], bend);
-        stroke(0, easeOut(a3), P.beam, 0.95 * out, 1.7 * unitPx);
-        dot(L.wa[0], L.wa[1], 3.2 * unitPx * a3, P.beam, out);
-        if (a3 >= 1) {
-          bez(flow);
-          dot(bx, by, 2.5 * unitPx, "#ffffff", 0.9 * Math.sin(Math.PI * flow) * out);
+        // cidade -> WhatsApp
+        const a3 = sstep(tau, J.message, J.message + 0.35);
+        if (a3 > 0.01) {
+          curve(pinX, pinY, L.wa[0], L.wa[1], bend);
+          stroke(0, easeOut(a3), beam, 0.95 * out, 1.7 * unitPx);
+          dot(L.wa[0], L.wa[1], 3.2 * unitPx * a3, beam, out);
+          if (a3 >= 1) {
+            bez(flow);
+            dot(bx, by, 2.5 * unitPx, "#ffffff", 0.9 * Math.sin(Math.PI * flow) * out);
+          }
         }
-      }
+      };
+      if (P === TERRA && THEME !== DARK) {
+        // Tema claro com a imagem do planeta: dentro do disco valem as cores de cima do mapa; fora dele, as do tema.
+        const fonte = journeys[jIdx].source;
+        c.save();
+        c.beginPath();
+        c.arc(cx, cy, r, 0, TAU);
+        c.clip();
+        feixes(TERRA.beam, TERRA.src[fonte]);
+        c.restore();
+        c.save();
+        c.beginPath();
+        c.rect(0, 0, w, h);
+        c.arc(cx, cy, r, 0, TAU);
+        c.clip("evenodd");
+        feixes(THEME.beam, THEME.src[fonte]);
+        c.restore();
+      } else feixes(P.beam, srcCol);
     }
     return view;
   }
