@@ -71,7 +71,10 @@ h4 {
 /* Com a imagem do planeta no disco (data-terra="on"), o disco deixa de ser um vidro sobre a página.
    De longe ele é a Terra no espaço, com o halo azul da atmosfera; de perto volta a ser a lente, com o
    brilho verde. --atmo vai de 0 (lente) a 1 (planeta inteiro) e é posto pelo LeadGlobe a cada quadro.
-   A sombra da borda é a do tema escuro nos dois temas: o fundo do disco é o espaço, não a página. */
+   A sombra da borda é a do tema escuro nos dois temas: o fundo do disco é o espaço, não a página.
+   Tudo o que muda com --atmo muda só a opacidade. Durante a passagem (data-atmo="meio") cada peça ganha
+   camada própria, para o navegador não repintar sombra desfocada a cada quadro; parada, a camada sai,
+   porque sem placa de vídeo cada camada a mais custa em todos os quadros (medido: uns 15% da fluidez). */
 .globe-atmo {
   opacity: var(--atmo, 0);
   box-shadow:
@@ -84,9 +87,31 @@ h4 {
   opacity: calc(1 - var(--atmo, 0));
 }
 
+[data-atmo="meio"] .globe-atmo,
+[data-atmo="meio"] .globe-body,
+[data-atmo="meio"] .globe-shade::before,
+[data-atmo="meio"] .globe-shade::after {
+  will-change: opacity;
+}
+
+/* O aro: verde de perto, azulado de longe. São dois aros, um por cima do outro, trocados pela opacidade. */
+[data-terra="on"] .globe-shade::before,
+[data-terra="on"] .globe-shade::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid rgba(51, 224, 146, 0.42);
+  opacity: calc(1 - var(--atmo, 0));
+}
+
+[data-terra="on"] .globe-shade::after {
+  border-color: rgba(165, 205, 255, 0.4);
+  opacity: var(--atmo, 0);
+}
+
 [data-terra="on"] .globe-shade {
-  border-color: rgba(51, 224, 146, 0.42);
-  border-color: color-mix(in srgb, rgba(165, 205, 255, 0.4) calc(var(--atmo, 0) * 100%), rgba(51, 224, 146, 0.42));
+  border-color: transparent;
   background:
     radial-gradient(circle at 29% 25%, rgba(255, 255, 255, 0.075), transparent 38%),
     radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.13) 80%, rgba(0, 0, 0, 0.42) 100%);

@@ -157,6 +157,9 @@ export default function LeadGlobe() {
       if (k !== atmo.current) {
         atmo.current = k;
         dk.style.setProperty("--atmo", k);
+        // "meio" só durante a passagem entre o planeta e a lente: é quando o CSS dá camada própria ao que muda
+        const fase = k === "0.000" ? "perto" : k === "1.000" ? "longe" : "meio";
+        if (dk.dataset.atmo !== fase) dk.dataset.atmo = fase;
       }
     }
   }, []);
@@ -267,6 +270,8 @@ export default function LeadGlobe() {
           const e = m.createEarth(tc, { small: window.matchMedia("(max-width: 640px)").matches });
           if (!e) return;
           earth.current = e;
+          // Sem placa de vídeo o navegador compõe tudo no processador: os dois canvas já começam em 1 pixel por ponto.
+          if (e.lento) quality.current = 1;
           g.setEarth(e);
           // Uma textura chegou (ou o contexto caiu): redesenha até a entrada terminar, mesmo com a animação parada.
           e.onChange = () => {
@@ -490,8 +495,8 @@ export default function LeadGlobe() {
           <div ref={lens} aria-hidden className="globe-body absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
           {/* O halo azul da atmosfera, em volta do planeta visto de longe (a opacidade vem de --atmo) */}
           <div aria-hidden className="globe-atmo pointer-events-none absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
-          {/* A imagem do planeta (WebGL), entre o corpo do disco e o desenho; começa invisível */}
-          <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] overflow-hidden rounded-full lg:inset-[14px]">
+          {/* A imagem do planeta (WebGL), entre o corpo do disco e o desenho; começa invisível. O próprio desenho já é um disco. */}
+          <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] lg:inset-[14px]">
             <canvas ref={terra} className="block h-full w-full" style={{ opacity: 0 }} />
           </div>
           <div aria-hidden className="globe-shade pointer-events-none absolute inset-[6.5%] rounded-full lg:inset-[14px]" />
