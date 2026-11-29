@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { BiCheck, BiLogoWhatsapp, BiDownArrowAlt, BiLinkExternal } from "react-icons/bi";
+import { BiCheck, BiLogoWhatsapp, BiLinkExternal } from "react-icons/bi";
 import { Slide } from "@/app/animation/Slide";
 import SiteCard, { SiteMedia } from "./SiteCard";
 import Steps from "./Steps";
 import Counter from "./Counter";
 import ChatQuote from "./ChatQuote";
-import PhoneFrame from "./PhoneFrame";
+import ExemploRamo from "./ExemploRamo";
 import { clients, examples, quotes, stats, whatsappLink } from "@/app/data/local";
 
 const niches = [
@@ -80,26 +80,6 @@ export function Stats() {
         </div>
       ))}
     </dl>
-  );
-}
-
-function PhoneFan() {
-  const phones = [
-    { slug: "aline", alt: "Página da Aline Nail Designer no celular", pos: "left-0 top-[9%] -rotate-[10deg] group-hover:-translate-x-5 group-hover:-rotate-[14deg]", float: "0s" },
-    { slug: "mundopet", alt: "Página do Mundo Pet no celular", pos: "right-0 top-[9%] rotate-[10deg] group-hover:translate-x-5 group-hover:rotate-[14deg]", float: "-2.4s" },
-    { slug: "trn", alt: "Página da TRN Autocar no celular", pos: "left-1/2 -translate-x-1/2 top-0 z-10 group-hover:-translate-y-3", float: "-1.2s" },
-  ];
-  return (
-    <div className="group relative mx-auto w-full max-w-[420px] aspect-[100/106]" aria-hidden>
-      <div className="absolute inset-x-[12%] bottom-[2%] h-[10%] rounded-[50%] bg-black/50 blur-2xl" />
-      {phones.map((ph) => (
-        <div key={ph.slug} className={`absolute w-[45%] duration-500 ease-out ${ph.pos}`}>
-          <div className="animate-float motion-reduce:animate-none" style={{ animationDelay: ph.float }}>
-            <PhoneFrame src={`/projects/locais/${ph.slug}-m.jpg`} alt={ph.alt} sizes="200px" />
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -225,41 +205,7 @@ export default function LocalWork() {
           <div className="relative overflow-hidden rounded-2xl border dark:border-zinc-800 border-zinc-200 dark:bg-zinc-900 bg-white">
             <div aria-hidden className="absolute -right-32 -top-32 h-96 w-96 rounded-full blur-3xl dark:bg-primary-color/20 bg-secondary-color/20" />
             <div aria-hidden className="absolute -left-40 -bottom-40 h-96 w-96 rounded-full blur-3xl dark:bg-primary-color/10 bg-secondary-color/10" />
-            <div className="relative grid lg:grid-cols-[1.25fr_1fr] grid-cols-1 items-center gap-10 p-8 sm:p-12">
-              <div>
-                <p className="text-xs uppercase tracking-[0.2em] dark:text-primary-color text-secondary-color mb-4">
-                  Sem compromisso
-                </p>
-                <h2 className="font-incognito text-3xl sm:text-5xl font-bold tracking-tight mb-5 leading-[1.1]">
-                  Quer ver como ficaria a página do seu negócio?
-                </h2>
-                <p className="dark:text-zinc-400 text-zinc-600 mb-6 max-w-xl leading-relaxed">
-                  Eu monto um exemplo com as fotos reais do seu negócio e te mando pelo WhatsApp. Se gostar, a gente segue; se não,
-                  fica a ideia.
-                </p>
-                <ul className="space-y-2.5 mb-8">
-                  {[
-                    "Exemplo montado com as fotos e as informações do seu negócio",
-                    "Você só decide depois de ver a página pronta",
-                    "Cada botão leva o cliente direto para o seu WhatsApp",
-                  ].map((t) => (
-                    <li key={t} className="flex items-start gap-x-2.5 text-sm sm:text-base">
-                      <span className="mt-0.5 grid place-items-center h-5 w-5 shrink-0 rounded-full bg-primary-color text-zinc-900">
-                        <BiCheck aria-hidden />
-                      </span>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap items-center gap-4">
-                  <WhatsAppButton label="Pedir meu exemplo" />
-                  <a href="#exemplos" className="inline-flex items-center gap-x-2 font-medium hover:underline">
-                    Ver os exemplos <BiDownArrowAlt aria-hidden />
-                  </a>
-                </div>
-              </div>
-              <PhoneFan />
-            </div>
+            <ExemploRamo />
           </div>
         </Slide>
       </section>

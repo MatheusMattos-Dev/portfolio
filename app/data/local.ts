@@ -26,8 +26,10 @@ export type Client = LocalSite & {
 };
 
 /** WhatsApp do Matheus, com mensagem pronta para quem chega pelo portfólio. */
+export const whatsappNumber = "5555991693698";
+
 export const whatsappLink =
-  "https://wa.me/5555991693698?text=" +
+  `https://wa.me/${whatsappNumber}?text=` +
   encodeURIComponent(
     "Oi, Matheus! Vi teu portfólio e quero uma página pro meu negócio."
   );
@@ -342,6 +344,8 @@ export type Quote = {
   date: string;
   initials: string;
   color: string;
+  /** Foto de perfil, como aparece no WhatsApp: o logo do negócio, ou o retrato de quem não tem logo. */
+  avatar?: string;
   url: string;
 };
 
@@ -357,6 +361,7 @@ export const quotes: Quote[] = [
     date: "05/11/2026",
     initials: "TRN",
     color: "#F07028",
+    avatar: "/projects/locais/avatar-trn.webp",
     url: "https://www.trnautocar.com.br/",
   },
   {
@@ -369,6 +374,7 @@ export const quotes: Quote[] = [
     date: "30/10/2026",
     initials: "F",
     color: "#E8622C",
+    avatar: "/projects/locais/avatar-fagundes.webp",
     url: "https://www.fagundesmanutencao.com.br/",
   },
   {
@@ -381,6 +387,7 @@ export const quotes: Quote[] = [
     date: "05/11/2026",
     initials: "VS",
     color: "#B8925A",
+    avatar: "/projects/locais/avatar-val.webp",
     url: "https://val-mega-hair-demo.vercel.app/",
   },
 ];

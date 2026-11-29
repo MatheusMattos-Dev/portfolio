@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
 import { BiLogoWhatsapp, BiLinkExternal } from "react-icons/bi";
@@ -45,13 +46,23 @@ export default function ChatQuote({ q, delay = 0 }: { q: Quote; delay?: number }
   return (
     <figure className="flex flex-col h-full overflow-hidden rounded-xl border dark:border-zinc-800 border-zinc-200 dark:bg-primary-bg bg-secondary-bg">
       <header className="flex items-center gap-x-3 px-5 py-4 border-b dark:border-zinc-800 border-zinc-200">
-        <span
-          aria-hidden
-          className="grid place-items-center shrink-0 h-11 w-11 rounded-full text-[13px] font-semibold text-white tracking-tight"
-          style={{ backgroundColor: q.color }}
-        >
-          {q.initials}
-        </span>
+        {q.avatar ? (
+          <Image
+            src={q.avatar}
+            alt=""
+            width={44}
+            height={44}
+            className="shrink-0 h-11 w-11 rounded-full object-cover ring-1 dark:ring-white/10 ring-black/10"
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="grid place-items-center shrink-0 h-11 w-11 rounded-full text-[13px] font-semibold text-white tracking-tight"
+            style={{ backgroundColor: q.color }}
+          >
+            {q.initials}
+          </span>
+        )}
         <div className="min-w-0">
           <p className="font-semibold leading-tight truncate dark:text-white text-zinc-900">{q.name}</p>
           <p className="text-xs text-zinc-500 truncate">
