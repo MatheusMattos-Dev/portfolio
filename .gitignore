@@ -37,3 +37,5 @@ next-env.d.ts
 .env
 backup.json
 backup.ndjson
+# fontes grandes que não vão para o site (imagens da NASA do globo)
+/.ref/

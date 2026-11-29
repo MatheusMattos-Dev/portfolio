@@ -58,6 +58,21 @@ module.exports = {
           from: { opacity: "0.85", transform: "scale(0.2)" },
           to: { opacity: "0", transform: "scale(2.6)" },
         },
+        // Parede de páginas do convite final: a coluna tem a lista duas vezes e sobe metade da altura.
+        parede: {
+          from: { transform: "translateY(0)" },
+          to: { transform: "translateY(-50%)" },
+        },
+        // Barra de tempo dos depoimentos (como nos stories).
+        encher: {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
+        // Palavra que troca dentro de um título.
+        troca: {
+          from: { opacity: "0", transform: "translateY(0.35em)" },
+          to: { opacity: "1", transform: "none" },
+        },
       },
       animation: {
         marquee: "marquee 45s linear infinite",
@@ -66,6 +81,9 @@ module.exports = {
         blink: "blink 1s steps(1) infinite",
         // Espera a página "abrir" antes do toque; sem preenchimento para trás, o anel não aparece antes da hora.
         tap: "tap 0.75s ease-out 0.95s forwards",
+        parede: "parede 60s linear infinite",
+        encher: "encher 6.5s linear forwards",
+        troca: "troca 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

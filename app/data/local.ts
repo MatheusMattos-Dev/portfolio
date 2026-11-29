@@ -333,6 +333,8 @@ export const steps = [
 ];
 
 export type Quote = {
+  /** Nome dos prints em public/projects/locais (o mesmo do cliente). */
+  slug: string;
   text: string;
   name: string;
   business: string;
@@ -352,6 +354,7 @@ export type Quote = {
 /** Frases que os clientes mandaram no WhatsApp (uso autorizado pelo Matheus). */
 export const quotes: Quote[] = [
   {
+    slug: "trn",
     text: "O restante tá excelente, bem transparente e limpo. Menos é mais.",
     name: "TRN Autocar",
     business: "Oficina mecânica",
@@ -365,6 +368,7 @@ export const quotes: Quote[] = [
     url: "https://www.trnautocar.com.br/",
   },
   {
+    slug: "fagundes",
     text: "Seu serviço ficou excelente.",
     name: "Fagundes Manutenção",
     business: "Elétrica e caça-vazamentos",
@@ -378,6 +382,7 @@ export const quotes: Quote[] = [
     url: "https://www.fagundesmanutencao.com.br/",
   },
   {
+    slug: "val",
     text: "Que lindo que ficou!",
     name: "Val Santos",
     business: "Val Mega Hair",

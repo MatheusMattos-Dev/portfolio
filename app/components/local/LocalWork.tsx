@@ -4,7 +4,7 @@ import { Slide } from "@/app/animation/Slide";
 import SiteCard, { SiteMedia } from "./SiteCard";
 import Steps from "./Steps";
 import Counter from "./Counter";
-import ChatQuote from "./ChatQuote";
+import QuoteStage from "./QuoteStage";
 import ExemploRamo from "./ExemploRamo";
 import { clients, examples, quotes, stats, whatsappLink } from "@/app/data/local";
 
@@ -193,20 +193,14 @@ export default function LocalWork() {
             text="Mensagens de quem recebeu a página, com a nota de cada negócio no Google."
           />
         </Slide>
-        <div className="grid lg:grid-cols-3 grid-cols-1 gap-5">
-          {quotes.map((q, i) => (
-            <ChatQuote key={q.name} q={q} delay={i * 450} />
-          ))}
-        </div>
+        <Slide>
+          <QuoteStage quotes={quotes} />
+        </Slide>
       </section>
 
       <section className="mt-32">
         <Slide>
-          <div className="relative overflow-hidden rounded-2xl border dark:border-zinc-800 border-zinc-200 dark:bg-zinc-900 bg-white">
-            <div aria-hidden className="absolute -right-32 -top-32 h-96 w-96 rounded-full blur-3xl dark:bg-primary-color/20 bg-secondary-color/20" />
-            <div aria-hidden className="absolute -left-40 -bottom-40 h-96 w-96 rounded-full blur-3xl dark:bg-primary-color/10 bg-secondary-color/10" />
-            <ExemploRamo />
-          </div>
+          <ExemploRamo />
         </Slide>
       </section>
     </>
