@@ -94,6 +94,20 @@ export const scenes: Scene[] = [
     short: "Eco Engenharia",
     message: "Oi! Vi a página e quero uma análise grátis da minha conta de luz.",
   },
+  {
+    niche: "Odontologia",
+    query: "dentista em caçapava do sul",
+    title: "Luvie Odontologia · Dra. Charllene Messias",
+    host: "luvieodontologia.com.br",
+    snippet: "Ortodontia, alinhador invisível, implantes e clínica geral, da criança ao adulto. Agende pelo WhatsApp.",
+    shot: "/projects/locais/luvie.jpg",
+    alt: "Página da Luvie Odontologia",
+    cta: [0.181, 0.734],
+    brand: "#444428",
+    initials: "L",
+    short: "Luvie",
+    message: "Olá! Vi a página da Luvie e quero agendar uma avaliação.",
+  },
 ];
 
 /* ------------------------------------------------------------------ globo */
@@ -182,5 +196,12 @@ export const journeys: Journey[] = [
     source: "google",
     action: scenes[3].query,
     message: "Olá! Tenho um MEI e preciso de contador.",
+  },
+  {
+    scene: 5,
+    city: 8,
+    source: "google",
+    action: scenes[5].query,
+    message: "Boa tarde! Vocês atendem com alinhador invisível?",
   },
 ];

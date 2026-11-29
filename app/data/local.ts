@@ -115,6 +115,21 @@ export const clients: Client[] = [
     ],
   },
   {
+    slug: "luvie",
+    name: "Luvie Odontologia & Saúde",
+    niche: "Odontologia",
+    city: "Caçapava do Sul",
+    url: "https://www.luvieodontologia.com.br/",
+    summary:
+      "Clínica da Dra. Charllene Messias, com 20 anos de odontologia. Os 10 procedimentos da clínica levam ao WhatsApp com a pergunta pronta, e o pedido de avaliação já sai com o melhor horário.",
+    highlights: ["Domínio próprio", "Fotos do ensaio da clínica", "Avaliação pelo WhatsApp"],
+    delivered: [
+      "Domínio próprio, luvieodontologia.com.br",
+      "Logo, fontes, cores e fotos da marca na página",
+      "Google Search Console e Google Analytics",
+    ],
+  },
+  {
     slug: "marta",
     name: "Marta Massoterapia",
     niche: "Massoterapia",
