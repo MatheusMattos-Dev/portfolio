@@ -107,18 +107,20 @@ export type City = {
 };
 
 /**
- * As 8 cidades com página no ar (as mesmas do número em local.ts).
+ * As 10 cidades com página no ar (as mesmas do número em local.ts).
  * Coordenadas da sede de cada município, conferidas contra a malha do IBGE.
  */
 export const cities: City[] = [
   { name: "São Borja", lat: -28.6606, lon: -56.0044, label: "left" },
-  { name: "Alegrete", lat: -29.7831, lon: -55.7919, label: "right" },
+  { name: "Alegrete", lat: -29.7831, lon: -55.7919, label: "below" },
   { name: "Uruguaiana", lat: -29.7547, lon: -57.0883, label: "below" },
   { name: "São Luiz Gonzaga", lat: -28.4083, lon: -54.9606, label: "below" },
   { name: "Itaqui", lat: -29.1253, lon: -56.5531, label: "left" },
   { name: "Santo Ângelo", lat: -28.2992, lon: -54.2631, label: "right" },
   { name: "Santa Maria", lat: -29.6842, lon: -53.8069, label: "right" },
   { name: "Santa Rosa", lat: -27.8711, lon: -54.4814, label: "right" },
+  { name: "Caçapava do Sul", lat: -30.5122, lon: -53.4914, label: "below" },
+  { name: "São Pedro do Sul", lat: -29.6208, lon: -54.1789, label: "below" },
 ];
 
 export type Source = "google" | "maps" | "instagram";

@@ -127,6 +127,21 @@ export const clients: Client[] = [
       author: "Val Santos, São Borja",
     },
   },
+  {
+    slug: "marta",
+    name: "Marta Massoterapia",
+    niche: "Massoterapia",
+    city: "Santa Maria",
+    url: "https://marta-massoterapia-demo.vercel.app/",
+    summary:
+      "Massagem em Camobi, com atendimento até as 21h e no domingo à tarde. A cliente monta a sessão, com a massagem, o foco e o melhor horário, e o pedido chega pronto no WhatsApp.",
+    highlights: ["Monte a sua sessão", "Horário real, até as 21h"],
+    delivered: [
+      "Página com o montador da sessão",
+      "Pedido com massagem, foco e horário direto no WhatsApp",
+      "Abertura animada com o caminho da massagem no corpo",
+    ],
+  },
 ];
 
 export const examples: LocalSite[] = [
@@ -268,22 +283,21 @@ export const examples: LocalSite[] = [
 ];
 
 /**
- * Números conferidos em 23/11/2026 (curl 200 em cada endereço). Atualize quando mudarem.
- * 55 projetos no ar = 43 páginas para negócios (39 exemplos e clientes na Vercel + os
- * domínios da Eficaz, da Eco, da TRN e do Fagundes) + 12 projetos próprios: Solved Scale, Avaliação Preventiva,
- * App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
- * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D e
- * Passeio 3D Munich. O portfólio não conta.
- * Entraram em 11–20/11: Rede Sul, Evidência, Cruzeiro Vidros, Tecnofrio, Lauer, Renove, Simone,
- * Jenifer, Essenza, Chico Finamor, Encruza, Deborá, MC Cardoso, AMMA, Natália, HM Eletricista
- * e Flores e Trindade.
- * Cidades das 43 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
- * Santa Maria e Santa Rosa.
+ * Números conferidos em 29/11/2026 (curl 200 em cada endereço). Atualize quando mudarem.
+ * 65 projetos no ar = 52 páginas para negócios (47 exemplos e clientes na Vercel + os
+ * domínios da Eficaz, da Eco, da TRN, do Fagundes e da Luvie) + 13 projetos próprios: Solved Scale,
+ * Avaliação Preventiva, App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
+ * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D, Passeio 3D
+ * Munich e a página de venda do Prospect IA. O portfólio não conta.
+ * Entraram em 23–26/11: Gabriel Opitz, Luvie (com domínio), Tiana Freitas, Maria Centro de Beleza,
+ * SM Higienizações, Gabriela Tavares, Marta, JP Guinchos e Aline Massoterapeuta.
+ * Cidades das 52 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
+ * Santa Maria, Santa Rosa, Caçapava do Sul e São Pedro do Sul.
  */
 export const stats: { value: number; prefix?: string; label: string; live?: boolean }[] = [
-  { value: 55, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
-  { value: 43, label: "páginas feitas para negócios locais" },
-  { value: 8, label: "cidades, de São Borja a Santa Maria" },
+  { value: 65, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
+  { value: 52, label: "páginas feitas para negócios locais" },
+  { value: 10, label: "cidades, de São Borja a Caçapava do Sul" },
   { value: 5, prefix: "+", label: "anos desenvolvendo para a web" },
 ];
 
