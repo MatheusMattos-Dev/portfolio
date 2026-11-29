@@ -18,6 +18,7 @@ import { Slide } from "@/app/animation/Slide";
 import { stats } from "@/app/data/local";
 import { cities, journeys, scenes, sources, type Source } from "@/app/data/story";
 import type { Globe, GlobeView } from "./globe/engine";
+import type { Earth } from "./globe/earth";
 
 /*
  * Seção "Captação": o planeta gira, a câmera desce até o Rio Grande do Sul e
@@ -27,6 +28,8 @@ import type { Globe, GlobeView } from "./globe/engine";
  * - O desenho é do motor em ./globe/engine (canvas 2D). Aqui ficam a interface,
  *   o relógio e a medição de onde os feixes encostam. O motor e os pontos do
  *   mapa carregam à parte, só quando a seção chega perto da tela.
+ * - Por baixo do desenho entra a imagem real do planeta (./globe/earth, WebGL2, texturas
+ *   da NASA em public/globe). Enquanto ela não chega, ou sem WebGL2, fica o globo de pontos.
  * - O HTML do servidor já sai com um caminho completo, então há conteúdo sem JS.
  * - "Reduzir movimento": quadro parado; os botões de origem trocam o caminho.
  * - Pausa fora da tela, com a aba oculta ou pelo botão.
@@ -112,6 +115,7 @@ export default function LeadGlobe() {
 
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const terra = useRef<HTMLCanvasElement>(null);
   const disk = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -122,6 +126,7 @@ export default function LeadGlobe() {
   const coordEl = useRef<HTMLSpanElement>(null);
 
   const globe = useRef<Globe | null>(null);
+  const earth = useRef<Earth | null>(null);
   const clock = useRef(0);
   const shown = useRef<Shown>(view);
   const frozen = useRef(false);
@@ -164,6 +169,7 @@ export default function LeadGlobe() {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
     }
+    earth.current?.resize(d.width, dpr);
     const side = window.matchMedia("(min-width: 1024px)").matches;
     const at = (el: HTMLElement | null, fx: number, fy: number): [number, number] => {
       if (!el) return [0, 0];
@@ -239,6 +245,31 @@ export default function LeadGlobe() {
       paint();
       setReady(true);
 
+      // A imagem do planeta: entra por baixo do desenho quando a textura chega. Sem WebGL2, fica o globo de pontos.
+      let apagando = 0;
+      const tc = terra.current;
+      if (tc) {
+        import("./globe/earth").then((m) => {
+          if (!alive) return;
+          const e = m.createEarth(tc, { small: window.matchMedia("(max-width: 640px)").matches });
+          if (!e) return;
+          earth.current = e;
+          g.setEarth(e);
+          // Uma textura chegou (ou o contexto caiu): redesenha até a entrada terminar, mesmo com a animação parada.
+          e.onChange = () => {
+            cancelAnimationFrame(apagando);
+            const passo = () => {
+              paint();
+              const m = e.mix();
+              if (m > 0 && m < 1) apagando = requestAnimationFrame(passo);
+            };
+            passo();
+          };
+          measure();
+          paint();
+        });
+      }
+
       const ro = new ResizeObserver(() => {
         measure();
         paint();
@@ -260,6 +291,10 @@ export default function LeadGlobe() {
       stop = () => {
         ro.disconnect();
         mo.disconnect();
+        cancelAnimationFrame(apagando);
+        g.setEarth(null);
+        earth.current?.destroy();
+        earth.current = null;
       };
     });
     return () => {
@@ -439,6 +474,10 @@ export default function LeadGlobe() {
         <div ref={disk} className="relative mx-auto aspect-square w-full max-w-[440px] lg:max-w-[560px]">
           {/* O disco: corpo e brilho atrás do canvas, sombra e aro na frente. O motor lê o tamanho daqui. */}
           <div ref={lens} aria-hidden className="globe-body absolute inset-[6.5%] -z-20 rounded-full lg:inset-[14px]" />
+          {/* A imagem do planeta (WebGL), entre o corpo do disco e o desenho; começa invisível */}
+          <div aria-hidden className="pointer-events-none absolute inset-[6.5%] -z-[15] overflow-hidden rounded-full lg:inset-[14px]">
+            <canvas ref={terra} className="block h-full w-full" style={{ opacity: 0 }} />
+          </div>
           <div aria-hidden className="globe-shade pointer-events-none absolute inset-[6.5%] rounded-full lg:inset-[14px]" />
           <span
             ref={placeEl}
@@ -570,7 +609,7 @@ export default function LeadGlobe() {
 
       <p className="mt-6 text-xs leading-relaxed text-zinc-500">
         Animação ilustrativa. As cidades, as páginas e os endereços são reais; as buscas e as mensagens são exemplos do
-        caminho.
+        caminho. Imagem da Terra: NASA, Blue Marble.
       </p>
     </section>
   );

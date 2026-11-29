@@ -8,7 +8,9 @@ import type { City, Journey, Source } from "@/app/data/story";
  * desce, vira uma lente sobre o Rio Grande do Sul. O corpo, o brilho e a sombra
  * do disco são CSS (.globe-body e .globe-shade em globals.css): aqui só entra o
  * que se move. A terra é feita de pontos em cinco níveis de detalhe, que se
- * revezam conforme o zoom.
+ * revezam conforme o zoom. Quando a camada com a imagem real do planeta está
+ * ligada (./earth.ts, WebGL2), os pontos de terra saem e fica só o que é do
+ * caminho: o contorno do RS, os pinos, os nomes e os sinais.
  *
  * Tudo sai de um relógio só (segundos). O mesmo instante desenha sempre o mesmo
  * quadro, o que permite pausar, pular para um caminho e conferir um quadro exato.
@@ -237,6 +239,29 @@ const LIGHT: Palette = {
   src: { google: "#1a73e8", maps: "#d97706", instagram: "#db2777" },
 };
 
+/**
+ * Por cima da imagem do planeta, nos dois temas: o fundo deixa de ser a página e passa a ser terra e
+ * mar, então os nomes são brancos com contorno escuro e os pinos têm miolo claro, como num mapa de satélite.
+ */
+const TERRA: Palette = {
+  grid: "255,255,255",
+  gridA: 0.075,
+  land: "#a8a8b3",
+  landA: 0.62,
+  brazil: "#7fe0b5",
+  rs: "#33E092",
+  rsLine: "#8dffcb",
+  pin: "#33E092",
+  pinCore: "#052014",
+  text: "#ffffff",
+  muted: "#e6efe9",
+  halo: "3,10,7",
+  person: "#ffffff",
+  beam: "#33E092",
+  twinkle: "#ffffff",
+  src: { google: "#8ab4f8", maps: "#fbbf24", instagram: "#f472b6" },
+};
+
 /* ------------------------------------------------------------------ tipos */
 
 export type GlobeLayout = {
@@ -277,10 +302,21 @@ export type GlobeView = {
 
 type Cam = { lon: number; lat: number; s: number; roll: number };
 
+/**
+ * A Terra de verdade por baixo do desenho (./earth.ts). O motor entrega a ela, a cada quadro, a mesma
+ * base da câmera que usa para os pinos; quando mix() chega a 1, os pontos de terra saem de cena.
+ */
+export type EarthLayer = {
+  mix(): number;
+  draw(base: ArrayLike<number>, s: number, T: number): void;
+};
+
 export type Globe = {
   setLayout(l: GlobeLayout): void;
   setTheme(dark: boolean): void;
   setFont(family: string): void;
+  /** Liga (ou desliga, com null) a camada com a imagem real do planeta. */
+  setEarth(e: EarthLayer | null): void;
   draw(T: number): GlobeView;
   /** Instante em que o caminho j começa, a partir de T. */
   timeOf(j: number, T: number): number;
@@ -298,8 +334,12 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
   const PER = TIMING.perLoop;
 
   let L: GlobeLayout = { w: 0, h: 0, dpr: 1, cx: 0, cy: 0, r: 0, mode: "side", src: [0, 0], page: [0, 0], wa: [0, 0] };
+  /** Cores do tema da página; P é a paleta do quadro (a do tema, ou TERRA com a imagem do planeta no disco). */
+  let THEME = DARK;
   let P = DARK;
   let font = "system-ui, sans-serif";
+  let earth: EarthLayer | null = null;
+  const BASE = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
   /* cidades, de oeste para leste: é a ordem em que aparecem */
   const cityV = new Float32Array(cities.length * 3);
@@ -531,7 +571,8 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
     }
   }
 
-  function state(S: number) {
+  /** E: quanto da imagem do planeta está no disco (0 = globo de pontos). */
+  function state(S: number, E: number) {
     const c = ctx!;
     const v = DT.outline;
     unit(RS_CENTER.lat, RS_CENTER.lon, tmp, 0);
@@ -545,16 +586,24 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
       else c.moveTo(px, py);
     }
     c.closePath();
-    // De longe o estado é uma mancha verde no planeta; de perto, um contorno sobre os pontos.
-    c.globalAlpha = lerp(0.92, 0.09, sstep(S, 2.2, 7)) * edge;
+    // De longe o estado é uma mancha verde no planeta; de perto, um contorno sobre os pontos
+    // (ou, com a imagem do planeta, um véu verde bem leve sobre o relevo).
+    c.globalAlpha = lerp(lerp(0.92, 0.8, E), lerp(0.09, 0.13, E), sstep(S, 2.2, 7)) * edge;
     c.fillStyle = P.rs;
     c.fill();
     const la = sstep(S, 2.6, 5.5);
     if (la > 0.01) {
+      c.lineJoin = "round";
+      if (E > 0.01) {
+        // por cima da imagem, uma sombra escura por baixo do contorno para ele não se perder no verde do mapa
+        c.globalAlpha = la * 0.5 * E;
+        c.strokeStyle = `rgb(${P.halo})`;
+        c.lineWidth = lerp(2.6, 3.6, sstep(S, 8, 14));
+        c.stroke();
+      }
       c.globalAlpha = la * 0.95;
       c.strokeStyle = P.rsLine;
-      c.lineWidth = lerp(1, 1.5, sstep(S, 8, 14));
-      c.lineJoin = "round";
+      c.lineWidth = lerp(1, 1.5, sstep(S, 8, 14)) + 0.3 * E;
       c.stroke();
     }
     c.globalAlpha = 1;
@@ -702,13 +751,26 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
     const near = sstep(S, 5, 9);
     const unitPx = clamp(r / 220, 0.75, 1.25); // tudo que é traço e marcador escala com o disco
 
+    /* 0. a imagem do planeta, por baixo, com a mesma câmera; E diz quanto dela já está no disco */
+    let E = 0;
+    if (earth) {
+      BASE[0] = Xx; BASE[1] = Xy; BASE[2] = Xz;
+      BASE[3] = Yx; BASE[4] = Yy; BASE[5] = Yz;
+      BASE[6] = Zx; BASE[7] = Zy; BASE[8] = Zz;
+      earth.draw(BASE, S, T);
+      E = earth.mix();
+    }
+    P = E > 0.5 ? TERRA : THEME;
+    const semTerra = 1 - E; // os pontos de terra saem quando a imagem entra
+
     /* 1. o corpo, o brilho e a sombra do disco são CSS (pintados uma vez só); aqui entra só o que se move */
     c.save();
     c.beginPath();
     c.arc(cx, cy, r, 0, TAU);
     c.clip();
 
-    graticule(cam, far, near);
+    // com a imagem do planeta, a grade de longe some e a de perto fica só como um fio de mapa
+    graticule(cam, far * semTerra, near * (1 - 0.45 * E));
 
     /* 2. terra: os cinco níveis se revezam com o zoom */
     const r0 = clamp(r / 200, 0.78, 1.3);
@@ -726,18 +788,18 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
     const toSA = sstep(S, 1.55, 2.05) * fits(-95, -17, -62, 24, 4);
     const toMID = sstep(S, 4, 5.5) * fits(-110, -17, -62, -10, 3);
     const toREG = sstep(S, 8.5, 10.5) * fits(-62, -17, -37, -22, 2);
-    const aW = 1 - toSA;
+    const aW = (1 - toSA) * semTerra;
     if (aW > 0.01) dots(DT.world, aW * P.landA, r0 * Math.min(1.4, 1 + 0.3 * (S - 1)) * (0.55 + 0.45 * aW), P.land, P.brazil, true, 0);
-    const aSA = toSA * (1 - toMID);
+    const aSA = toSA * (1 - toMID) * semTerra;
     if (aSA > 0.01) dots(DT.sa, aSA * P.landA, size(sp(0.5)), P.land, P.brazil, S < 3, 0);
-    const aMID = toMID * (1 - toREG);
+    const aMID = toMID * (1 - toREG) * semTerra;
     if (aMID > 0.01) dots(DT.mid, aMID * P.landA * 0.9, size(sp(0.25)), P.land, P.brazil, false, 0);
-    const aREG = toREG;
+    const aREG = toREG * semTerra;
     if (aREG > 0.01) dots(DT.region, aREG * P.landA * 0.82, size(sp(0.125)), P.land, P.brazil, false, 0);
 
-    state(S);
+    state(S, E);
 
-    const aRS = sstep(S, 4.5, 8);
+    const aRS = sstep(S, 4.5, 8) * semTerra;
     const aFine = sstep(S, 13, 17);
     if (aRS > 0.01) {
       const rr = size(lerp(sp(0.14), sp(0.07), aFine));
@@ -1109,10 +1171,14 @@ export function createGlobe(canvas: HTMLCanvasElement, cities: City[], journeys:
       fy = l.mode === "side" ? 0.02 : 0.06;
     },
     setTheme(dark) {
-      P = dark ? DARK : LIGHT;
+      THEME = dark ? DARK : LIGHT;
+      P = THEME;
     },
     setFont(family) {
       font = family;
+    },
+    setEarth(e) {
+      earth = e;
     },
     draw,
     timeOf(j, T) {
