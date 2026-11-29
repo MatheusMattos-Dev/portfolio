@@ -46,7 +46,8 @@ export const clients: Client[] = [
       "Domínio .com.br próprio",
       "Google Search Console e sitemap",
       "Google Analytics contando cada clique no WhatsApp",
-      "Link de avaliação no Google",
+      "Site no perfil do Google e link de avaliação",
+      "Um caminho para cada cliente: produtor rural, empresas e MEI",
     ],
   },
   {
@@ -63,6 +64,7 @@ export const clients: Client[] = [
       "Google Search Console e sitemap",
       "Google Analytics contando cada clique no WhatsApp",
       "Site no perfil do Google e botão de avaliação",
+      "Fotos de drone das obras e mapa das cidades atendidas",
     ],
   },
   {
@@ -109,9 +111,11 @@ export const clients: Client[] = [
       "Especialista em mega hair e cor. As transformações reais das clientes aparecem numa galeria interativa, e a avaliação do cabelo é marcada direto no WhatsApp.",
     highlights: ["Galeria de transformações", "Avaliação pelo WhatsApp"],
     delivered: [
-      "Página com as transformações reais do salão",
-      "Avaliação marcada direto no WhatsApp",
-      "Link na bio do Instagram e arte para o story",
+      "Página com as transformações reais das clientes",
+      "Avaliação do cabelo marcada direto no WhatsApp",
+      "Link na bio do Instagram",
+      "Arte para o story chamando para a página",
+      "Nota e avaliações do Google na página",
     ],
   },
   {
@@ -124,9 +128,11 @@ export const clients: Client[] = [
       "Clínica da Dra. Charllene Messias, com 20 anos de odontologia. Os 10 procedimentos da clínica levam ao WhatsApp com a pergunta pronta, e o pedido de avaliação já sai com o melhor horário.",
     highlights: ["Domínio próprio", "Fotos do ensaio da clínica", "Avaliação pelo WhatsApp"],
     delivered: [
-      "Domínio próprio, luvieodontologia.com.br",
-      "Logo, fontes, cores e fotos da marca na página",
-      "Google Search Console e Google Analytics",
+      "Domínio .com.br próprio",
+      "Google Search Console e sitemap",
+      "Google Analytics contando cada clique no WhatsApp",
+      "Logo, fontes, cores e fotos do ensaio da clínica",
+      "Os 10 procedimentos, cada um com a pergunta pronta no WhatsApp",
     ],
   },
   {
@@ -141,7 +147,9 @@ export const clients: Client[] = [
     delivered: [
       "Página com o montador da sessão",
       "Pedido com massagem, foco e horário direto no WhatsApp",
+      "Horário real na página, com o aviso de aberto agora",
       "Abertura animada com o caminho da massagem no corpo",
+      "Fotos reais da sala e avaliações do Google",
     ],
   },
 ];
