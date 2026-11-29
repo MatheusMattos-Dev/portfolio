@@ -131,12 +131,6 @@ function ClientBlock({ index }: { index: number }) {
             </li>
           ))}
         </ul>
-        {c.quote && (
-          <blockquote className="border-l-2 dark:border-primary-color border-secondary-color pl-4 mb-6">
-            <p className="font-incognito text-lg leading-snug">“{c.quote.text}”</p>
-            <footer className="text-xs text-zinc-500 mt-2 uppercase tracking-widest">{c.quote.author}</footer>
-          </blockquote>
-        )}
         <a
           href={c.url}
           target="_blank"

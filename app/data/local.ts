@@ -23,7 +23,6 @@ export type LocalSite = {
 export type Client = LocalSite & {
   /** O que o pacote entregou além da página. */
   delivered: string[];
-  quote?: { text: string; author: string };
 };
 
 /** WhatsApp do Matheus, com mensagem pronta para quem chega pelo portfólio. */
@@ -82,10 +81,6 @@ export const clients: Client[] = [
       "Página com fotos e vídeos reais da oficina",
       "Artes de divulgação para Instagram e status",
     ],
-    quote: {
-      text: "O restante tá excelente, bem transparente e limpo. Menos é mais.",
-      author: "TRN Autocar, Alegrete",
-    },
   },
   {
     slug: "fagundes",
@@ -103,10 +98,6 @@ export const clients: Client[] = [
       "Página com as fotos reais dos serviços",
       "Pedido de orçamento direto no WhatsApp",
     ],
-    quote: {
-      text: "Seu serviço ficou excelente.",
-      author: "Fagundes Manutenção, Alegrete",
-    },
   },
   {
     slug: "val",
@@ -122,10 +113,6 @@ export const clients: Client[] = [
       "Avaliação marcada direto no WhatsApp",
       "Link na bio do Instagram e arte para o story",
     ],
-    quote: {
-      text: "Que lindo que ficou!",
-      author: "Val Santos, São Borja",
-    },
   },
   {
     slug: "marta",
