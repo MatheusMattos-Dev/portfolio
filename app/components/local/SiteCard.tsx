@@ -1,10 +1,13 @@
 import Image from "next/image";
 import { BiLinkExternal, BiMap } from "react-icons/bi";
 import type { LocalSite } from "@/app/data/local";
-import PhoneFrame from "./PhoneFrame";
+import { topos } from "@/app/data/topos";
+import PhoneReal from "./PhoneReal";
 
 /** Print do computador com o celular por cima e o selo. */
 export function SiteMedia({ site, badge, bordered = true }: { site: LocalSite; badge: "Cliente" | "Exemplo"; bordered?: boolean }) {
+  // a cor do alto da página no celular, para a barra de status do aparelho continuar a página
+  const t = topos[site.slug] ?? { topo: "#111113", claro: false };
   return (
       <div className={`relative aspect-[16/10] overflow-hidden ${bordered ? "border-b dark:border-zinc-800 border-zinc-200" : ""}`}>
         <Image
@@ -15,7 +18,10 @@ export function SiteMedia({ site, badge, bordered = true }: { site: LocalSite; b
           className="object-cover object-top duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="absolute right-4 w-[23%] -bottom-[36%] group-hover:bottom-3 group-hover:-rotate-2 duration-500 ease-out">
-          <PhoneFrame src={`/projects/locais/${site.slug}-m.jpg`} alt={`Página ${site.name} no celular`} sizes="130px" mini />
+          {/* o mesmo aparelho do convite e do "Como funciona", pequeno e parado (decorativo: quem descreve a página é o print de cima) */}
+          <PhoneReal mini chao={false} camada={false} topo={t.topo} claro={t.claro} className="w-full">
+            <Image src={`/projects/locais/${site.slug}-m.jpg`} alt="" fill sizes="130px" className="object-cover object-top" />
+          </PhoneReal>
         </div>
         <span
           className={`absolute left-3 top-3 text-[11px] uppercase tracking-widest font-medium px-2 py-1 rounded backdrop-blur ${

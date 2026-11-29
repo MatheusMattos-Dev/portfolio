@@ -11,7 +11,8 @@ import { clients, examples, whatsappNumber } from "@/app/data/local";
  * (ela rola na tela, com o endereço na barra do navegador), o título acompanha ("…a da sua oficina.")
  * e a mensagem do WhatsApp já sai escrita com o ramo.
  *
- * Um bloco escuro e limpo nos dois temas: quem aparece é o celular.
+ * Um bloco escuro nos dois temas, com um fundo leve e parado (pontos que somem longe do celular e
+ * anéis finos em volta dele): quem aparece é o celular.
  * Sozinho, passa pelos ramos devagar (só na tela e sem "reduzir movimento"); o primeiro toque para.
  * Sem JS, aparece o primeiro ramo e o botão leva a mensagem dele.
  */
@@ -154,6 +155,8 @@ export default function ExemploRamo() {
         className="absolute left-1/2 top-[24rem] h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-color/[0.14] blur-3xl lg:left-auto lg:right-[3%] lg:top-1/2 lg:h-[36rem] lg:w-[36rem] lg:translate-x-0"
       />
       <div aria-hidden className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+      {/* o fundo leve: uma malha de pontos que aparece em volta do celular e some para o lado do texto */}
+      <div aria-hidden className="convite-pontos absolute inset-0" />
 
       <div className="relative grid grid-cols-1 gap-x-12 gap-y-9 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-y-8 lg:p-14">
         {/* no celular a ordem é: título, celular, ramos e mensagem (quem toca no ramo vê a página trocar) */}
@@ -235,7 +238,7 @@ export default function ExemploRamo() {
                 href={href}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary-color px-5 font-semibold text-zinc-900 transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] sm:mr-1"
+                className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-x-2 whitespace-nowrap rounded-xl bg-primary-color px-3 font-semibold min-[360px]:px-5 text-zinc-900 transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] sm:mr-1"
               >
                 Pedir meu exemplo
                 <BiSend aria-hidden className="text-lg" />
@@ -250,8 +253,16 @@ export default function ExemploRamo() {
 
         {/* o celular: um aparelho só; o que troca é a página aberta nele */}
         <div className="order-2 min-w-0 self-center lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="relative mx-auto w-[212px] sm:w-[240px] lg:w-[292px]">
+            {/* anéis finos em volta do aparelho, como o sinal que sai da página; ficam atrás de tudo e somem com a distância */}
+            <div aria-hidden className="convite-aneis pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[330%] max-w-none -translate-x-1/2 -translate-y-1/2">
+              <span className="absolute inset-[27.5%] rounded-full border border-primary-color/[0.22]" />
+              <span className="absolute inset-[18.5%] rounded-full border border-primary-color/[0.16]" />
+              <span className="absolute inset-[9.5%] rounded-full border border-primary-color/[0.11]" />
+              <span className="absolute inset-0 rounded-full border border-primary-color/[0.07]" />
+            </div>
           <div className="animate-flutua motion-reduce:animate-none [overflow-anchor:none]">
-            <PhoneReal host={paginas[atual].host} topo={r.topo} claro={r.claro} className="mx-auto w-[212px] sm:w-[240px] lg:w-[292px]">
+            <PhoneReal host={paginas[atual].host} topo={r.topo} claro={r.claro} className="w-full">
               {ramos.map(
                 (x, i) =>
                   vistos.includes(i) && (
@@ -273,6 +284,7 @@ export default function ExemploRamo() {
                   )
               )}
             </PhoneReal>
+          </div>
           </div>
           {/* todas as legendas, invisíveis, na mesma célula: a maior define a altura e o bloco não pula ao trocar de ramo */}
           <p className="mx-auto mt-7 grid max-w-[320px] text-center text-sm leading-snug text-zinc-300">

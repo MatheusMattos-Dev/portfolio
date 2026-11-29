@@ -6,6 +6,8 @@
  * contrato — por isso aparecem com o selo "Exemplo", nunca como cliente.
  * Capturas em public/projects/locais/<slug>.jpg (1440x900) e <slug>-m.jpg
  * (celular, 390x844 em 2x), geradas a partir das páginas no ar.
+ * Depois de criar ou trocar um print de celular, rode `node scripts/build_topos.js`: ele atualiza
+ * app/data/topos.ts, a cor do alto de cada página, usada pelo celular desenhado nos cartões.
  */
 
 export type LocalSite = {

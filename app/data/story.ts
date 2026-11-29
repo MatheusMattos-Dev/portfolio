@@ -117,7 +117,12 @@ export type City = {
   lat: number;
   lon: number;
   /** Lado do rótulo no mapa, escolhido para um nome não cair em cima do vizinho. */
-  label: "left" | "right" | "below";
+  /**
+   * De que lado do pino fica o nome. As diagonais: "al" acima à esquerda, "ar" acima à direita,
+   * "bl" abaixo à esquerda, "br" abaixo à direita. Ao trocar um lado ou criar uma cidade, confira
+   * a folga entre os nomes em todos os tamanhos de tela (os vizinhos de 30 km se encostam fácil).
+   */
+  label: "left" | "right" | "below" | "above" | "al" | "ar" | "bl" | "br";
 };
 
 /**
@@ -128,13 +133,13 @@ export const cities: City[] = [
   { name: "São Borja", lat: -28.6606, lon: -56.0044, label: "left" },
   { name: "Alegrete", lat: -29.7831, lon: -55.7919, label: "below" },
   { name: "Uruguaiana", lat: -29.7547, lon: -57.0883, label: "below" },
-  { name: "São Luiz Gonzaga", lat: -28.4083, lon: -54.9606, label: "below" },
+  { name: "São Luiz Gonzaga", lat: -28.4083, lon: -54.9606, label: "al" },
   { name: "Itaqui", lat: -29.1253, lon: -56.5531, label: "left" },
   { name: "Santo Ângelo", lat: -28.2992, lon: -54.2631, label: "right" },
-  { name: "Santa Maria", lat: -29.6842, lon: -53.8069, label: "right" },
+  { name: "Santa Maria", lat: -29.6842, lon: -53.8069, label: "br" },
   { name: "Santa Rosa", lat: -27.8711, lon: -54.4814, label: "right" },
   { name: "Caçapava do Sul", lat: -30.5122, lon: -53.4914, label: "below" },
-  { name: "São Pedro do Sul", lat: -29.6208, lon: -54.1789, label: "below" },
+  { name: "São Pedro do Sul", lat: -29.6208, lon: -54.1789, label: "above" },
 ];
 
 export type Source = "google" | "maps" | "instagram";

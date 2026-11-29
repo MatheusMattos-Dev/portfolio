@@ -8,13 +8,18 @@ import type { ReactNode } from "react";
  *
  * `children` é o que aparece na tela, abaixo da barra de status: a página. `topo` é a cor do alto da página
  * (a barra de status a continua, como no navegador do celular) e `claro` diz se ela é clara.
- * `mini` tira os textos, que não se leem em aparelho pequeno. O aparelho é decorativo (aria-hidden).
+ * `mini` tira os textos, que não se leem em aparelho pequeno, e o desfoque do vidro, que não se vê.
+ * `chao` é a sombra no chão embaixo do aparelho. `camada` dá camada própria à tela: precisa quando o que
+ * está dentro se move; num aparelho parado (os dos cartões) fica desligada, para não pesar na rolagem.
+ * O aparelho é decorativo (aria-hidden).
  */
 export default function PhoneReal({
   host = "",
   topo,
   claro,
   mini = false,
+  chao = true,
+  camada = true,
   className = "",
   children,
 }: {
@@ -22,20 +27,24 @@ export default function PhoneReal({
   topo: string;
   claro: boolean;
   mini?: boolean;
+  chao?: boolean;
+  camada?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   const botao = "absolute w-[2cqw] bg-[linear-gradient(90deg,#17181a_0%,#7d7f85_40%,#35363a_100%)]";
   const antena = "absolute bg-black/55";
-  const vidro = claro
-    ? "bg-white/70 text-zinc-900 shadow-[0_1cqw_3cqw_rgba(0,0,0,0.16),inset_0_0_0_0.2cqw_rgba(255,255,255,0.65)]"
-    : "bg-zinc-900/60 text-zinc-50 shadow-[0_1cqw_3cqw_rgba(0,0,0,0.42),inset_0_0_0_0.2cqw_rgba(255,255,255,0.13)]";
+  const vidro =
+    (mini ? "" : "backdrop-blur-md backdrop-saturate-150 ") +
+    (claro
+      ? "bg-white/70 text-zinc-900 shadow-[0_1cqw_3cqw_rgba(0,0,0,0.16),inset_0_0_0_0.2cqw_rgba(255,255,255,0.65)]"
+      : "bg-zinc-900/60 text-zinc-50 shadow-[0_1cqw_3cqw_rgba(0,0,0,0.42),inset_0_0_0_0.2cqw_rgba(255,255,255,0.13)]");
 
   return (
     // [overflow-anchor:none]: a página rola aqui dentro o tempo todo; sem isso o WebKit a usa como âncora e a página do site sobe sozinha
     <div aria-hidden className={`relative [container-type:inline-size] [overflow-anchor:none] ${className}`}>
       {/* sombra no chão */}
-      <span className="absolute inset-x-[9%] -bottom-[4cqw] h-[9cqw] rounded-[50%] bg-black/70 blur-[5cqw]" />
+      {chao && <span className="absolute inset-x-[9%] -bottom-[4cqw] h-[9cqw] rounded-[50%] bg-black/70 blur-[5cqw]" />}
 
       {/* botões: ação e volume à esquerda, liga à direita (saem por baixo do aro) */}
       <span className={`${botao} -left-[0.85cqw] top-[37cqw] h-[7.6cqw] rounded-l-[1cqw]`} />
@@ -57,7 +66,7 @@ export default function PhoneReal({
         <div className="relative rounded-[16cqw] bg-[#050506] p-[3.1cqw] shadow-[inset_0_0_0_0.35cqw_#17181b,inset_0_0_1.6cqw_rgba(255,255,255,0.07)]">
           {/* tela (translateZ e isolate: no WebKit, sem isso o que se move por dentro escapa dos cantos arredondados) */}
           <div
-            className="relative isolate aspect-[390/844] overflow-hidden rounded-[12.9cqw] transition-colors duration-500 [transform:translateZ(0)]"
+            className={`relative isolate aspect-[390/844] overflow-hidden rounded-[12.9cqw] transition-colors duration-500 ${camada ? "[transform:translateZ(0)]" : ""}`}
             style={{ backgroundColor: topo }}
           >
             {/* barra de status */}
@@ -107,18 +116,18 @@ export default function PhoneReal({
               }`}
             />
             <div className="absolute inset-x-[4.4cqw] bottom-[6.4cqw] z-20 flex items-center gap-[2.2cqw]">
-              <span className={`grid h-[10.4cqw] w-[10.4cqw] shrink-0 place-items-center rounded-full backdrop-blur-md backdrop-saturate-150 transition-colors duration-500 ${vidro}`}>
+              <span className={`grid h-[10.4cqw] w-[10.4cqw] shrink-0 place-items-center rounded-full transition-colors duration-500 ${vidro}`}>
                 <svg viewBox="0 0 10 16" className="h-[4cqw] w-auto fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M8 2 2 8l6 6" />
                 </svg>
               </span>
-              <span className={`flex h-[10.4cqw] min-w-0 flex-1 items-center justify-center gap-[1.5cqw] rounded-full px-[3.4cqw] backdrop-blur-md backdrop-saturate-150 transition-colors duration-500 ${vidro}`}>
+              <span className={`flex h-[10.4cqw] min-w-0 flex-1 items-center justify-center gap-[1.5cqw] rounded-full px-[3.4cqw] transition-colors duration-500 ${vidro}`}>
                 <svg viewBox="0 0 12 14" className="h-[3.3cqw] w-auto shrink-0 fill-current opacity-70">
                   <path d="M6 0a3.600 3.600 0 0 0-3.600 3.600V6H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-.400V3.600A3.600 3.600 0 0 0 6 0zm2 6H4V3.600a2 2 0 1 1 4 0V6z" />
                 </svg>
                 {!mini && <span className="truncate text-[3.6cqw] font-medium leading-none">{host}</span>}
               </span>
-              <span className={`grid h-[10.4cqw] w-[10.4cqw] shrink-0 place-items-center rounded-full backdrop-blur-md backdrop-saturate-150 transition-colors duration-500 ${vidro}`}>
+              <span className={`grid h-[10.4cqw] w-[10.4cqw] shrink-0 place-items-center rounded-full transition-colors duration-500 ${vidro}`}>
                 <svg viewBox="0 0 16 4" className="h-[1cqw] w-auto fill-current">
                   <circle cx="2" cy="2" r="2" />
                   <circle cx="8" cy="2" r="2" />
