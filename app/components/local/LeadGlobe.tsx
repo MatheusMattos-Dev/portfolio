@@ -278,8 +278,10 @@ export default function LeadGlobe() {
             setTerraOn(e.ready());
             cancelAnimationFrame(apagando);
             const passo = () => {
+              // lê antes de pintar: o último quadro é desenhado já com a entrada completa (opacidade 1 em ponto)
+              const falta = e.ready() && e.mix() < 1;
               paint();
-              if (e.ready() && e.mix() < 1) apagando = requestAnimationFrame(passo);
+              if (falta) apagando = requestAnimationFrame(passo);
             };
             passo();
           };

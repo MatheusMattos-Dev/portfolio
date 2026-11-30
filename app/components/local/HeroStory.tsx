@@ -182,7 +182,7 @@ export default function HeroStory() {
         >
           <div
             aria-hidden
-            className="absolute inset-[10%] rounded-full blur-3xl opacity-30 dark:bg-primary-color/30 bg-secondary-color/25"
+            className="brilho-topo absolute inset-[-4%]"
           />
 
           {/* 1. A busca */}

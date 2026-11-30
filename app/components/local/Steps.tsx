@@ -353,7 +353,8 @@ function Passo({ n, title, text }: { n: number; title: string; text: string }) {
           className="absolute inset-0 dark:text-white/[0.06] text-black/[0.07]"
           style={{ backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)", backgroundSize: "18px 18px" }}
         />
-        <div className="absolute -top-28 left-1/2 h-52 w-[70%] -translate-x-1/2 rounded-full blur-3xl dark:bg-primary-color/10 bg-secondary-color/10" />
+        {/* a luz no alto da cena: degradê (.brilho-cena), não filtro de desfoque, que pisca no iPhone */}
+        <div className="brilho-cena absolute inset-0" />
         <Cena />
       </div>
       <div className="relative flex-1 p-6 sm:p-7">

@@ -149,10 +149,10 @@ export default function ExemploRamo() {
 
   return (
     <div ref={caixa} className="relative isolate overflow-hidden rounded-3xl bg-zinc-950 text-white ring-1 ring-white/10">
-      {/* uma luz só, atrás do celular, e um fio de brilho na borda de cima */}
+      {/* uma luz só, atrás do celular (degradê, não filtro de desfoque: o filtro pisca no iPhone), e um fio de brilho na borda de cima */}
       <div
         aria-hidden
-        className="absolute left-1/2 top-[24rem] h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-color/[0.14] blur-3xl lg:left-auto lg:right-[3%] lg:top-1/2 lg:h-[36rem] lg:w-[36rem] lg:translate-x-0"
+        className="brilho-convite absolute left-1/2 top-[24rem] h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-[calc(3%-7rem)] lg:top-1/2 lg:h-[50rem] lg:w-[50rem] lg:translate-x-0"
       />
       <div aria-hidden className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       {/* o fundo leve: uma malha de pontos que aparece em volta do celular e some para o lado do texto */}

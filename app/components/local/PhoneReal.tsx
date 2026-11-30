@@ -44,7 +44,7 @@ export default function PhoneReal({
     // [overflow-anchor:none]: a página rola aqui dentro o tempo todo; sem isso o WebKit a usa como âncora e a página do site sobe sozinha
     <div aria-hidden className={`relative [container-type:inline-size] [overflow-anchor:none] ${className}`}>
       {/* sombra no chão */}
-      {chao && <span className="absolute inset-x-[9%] -bottom-[4cqw] h-[9cqw] rounded-[50%] bg-black/70 blur-[5cqw]" />}
+      {chao && <span className="sombra-chao absolute inset-x-[1%] -bottom-[12cqw] h-[25cqw]" />}
 
       {/* botões: ação e volume à esquerda, liga à direita (saem por baixo do aro) */}
       <span className={`${botao} -left-[0.85cqw] top-[37cqw] h-[7.6cqw] rounded-l-[1cqw]`} />

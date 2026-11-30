@@ -117,6 +117,34 @@ h4 {
     radial-gradient(circle closest-side, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.13) 80%, rgba(0, 0, 0, 0.42) 100%);
 }
 
+/* Brilhos e sombras suaves em degradê, sem filter: blur.
+   No Safari do iPhone um elemento desfocado por filtro pisca: fica apagado e acende por dois quadros a cada
+   quarto de segundo (visto num vídeo do "Como funciona" em 29/11). O degradê dá o mesmo desenho, não pisca e
+   não pesa no navegador sem placa de vídeo. Para luz de fundo, não use blur-*. */
+.brilho-cena {
+  background: radial-gradient(ellipse 62% 78% at 50% 0%, rgba(12, 206, 107, 0.1), rgba(12, 206, 107, 0.06) 45%, rgba(12, 206, 107, 0.02) 75%, transparent);
+}
+
+.dark .brilho-cena {
+  background: radial-gradient(ellipse 62% 78% at 50% 0%, rgba(51, 224, 146, 0.1), rgba(51, 224, 146, 0.06) 45%, rgba(51, 224, 146, 0.02) 75%, transparent);
+}
+
+.brilho-convite {
+  background: radial-gradient(closest-side, rgba(51, 224, 146, 0.14), rgba(51, 224, 146, 0.125) 45%, rgba(51, 224, 146, 0.075) 65%, rgba(51, 224, 146, 0.022) 83%, transparent);
+}
+
+.brilho-topo {
+  background: radial-gradient(ellipse closest-side, rgba(12, 206, 107, 0.075), rgba(12, 206, 107, 0.066) 42%, rgba(12, 206, 107, 0.036) 66%, rgba(12, 206, 107, 0.01) 86%, transparent);
+}
+
+.dark .brilho-topo {
+  background: radial-gradient(ellipse closest-side, rgba(51, 224, 146, 0.09), rgba(51, 224, 146, 0.08) 42%, rgba(51, 224, 146, 0.044) 66%, rgba(51, 224, 146, 0.012) 86%, transparent);
+}
+
+.sombra-chao {
+  background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.08) 80%, transparent);
+}
+
 /* Convite final: o fundo leve atrás do conteúdo. Uma malha de pontos que aparece em volta do celular e some
    para o lado do texto. Parada e sem desfoque: não custa nada por quadro. (Anéis em volta do celular
    foram testados e recusados em 29/11: passavam por trás do texto.) */
