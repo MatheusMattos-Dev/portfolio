@@ -353,8 +353,8 @@ function Passo({ n, title, text }: { n: number; title: string; text: string }) {
           className="absolute inset-0 dark:text-white/[0.06] text-black/[0.07]"
           style={{ backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)", backgroundSize: "18px 18px" }}
         />
-        {/* a luz no alto da cena: degradê (.brilho-cena), não filtro de desfoque, que pisca no iPhone */}
-        <div className="brilho-cena absolute inset-0" />
+        {/* Aqui havia uma luz verde no alto da cena. No iPhone ela piscava (era um filtro de desfoque) e o Matheus
+            preferiu tirar: fica só a malha de pontos. */}
         <Cena />
       </div>
       <div className="relative flex-1 p-6 sm:p-7">

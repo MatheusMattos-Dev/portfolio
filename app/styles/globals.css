@@ -120,15 +120,8 @@ h4 {
 /* Brilhos e sombras suaves em degradê, sem filter: blur.
    No Safari do iPhone um elemento desfocado por filtro pisca: fica apagado e acende por dois quadros a cada
    quarto de segundo (visto num vídeo do "Como funciona" em 29/11). O degradê dá o mesmo desenho, não pisca e
-   não pesa no navegador sem placa de vídeo. Para luz de fundo, não use blur-*. */
-.brilho-cena {
-  background: radial-gradient(ellipse 62% 78% at 50% 0%, rgba(12, 206, 107, 0.1), rgba(12, 206, 107, 0.06) 45%, rgba(12, 206, 107, 0.02) 75%, transparent);
-}
-
-.dark .brilho-cena {
-  background: radial-gradient(ellipse 62% 78% at 50% 0%, rgba(51, 224, 146, 0.1), rgba(51, 224, 146, 0.06) 45%, rgba(51, 224, 146, 0.02) 75%, transparent);
-}
-
+   não pesa no navegador sem placa de vídeo. Para luz de fundo, não use blur-*.
+   (A luz das cenas do "Como funciona", onde a piscada foi vista, saiu de vez a pedido.) */
 .brilho-convite {
   background: radial-gradient(closest-side, rgba(51, 224, 146, 0.14), rgba(51, 224, 146, 0.125) 45%, rgba(51, 224, 146, 0.075) 65%, rgba(51, 224, 146, 0.022) 83%, transparent);
 }
