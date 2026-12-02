@@ -42,7 +42,7 @@ export const scenes: Scene[] = [
     niche: "Mega hair",
     query: "mega hair em são borja",
     title: "Val Santos · Mega hair e cor em São Borja",
-    host: "val-mega-hair-demo.vercel.app",
+    host: "valmegahairsb.com.br",
     snippet: "Mega hair e cor com acabamento natural. Tudo começa com uma avaliação do cabelo.",
     shot: "/projects/locais/val.jpg",
     alt: "Página da Val Santos Mega Hair",
@@ -108,6 +108,20 @@ export const scenes: Scene[] = [
     short: "Luvie",
     message: "Olá! Vi a página da Luvie e quero agendar uma avaliação.",
   },
+  {
+    niche: "Guincho",
+    query: "guincho em santa rosa",
+    title: "GPS Auto Socorro · Guincho 24h em Santa Rosa",
+    host: "guinchogps.com.br",
+    snippet: "Guincho 24 horas com plataforma, troca de pneu, pane seca e carga de bateria. Trabalha com todas as seguradoras.",
+    shot: "/projects/locais/gps.jpg",
+    alt: "Página da GPS Auto Socorro",
+    cta: [0.116, 0.768],
+    brand: "#D8232A",
+    initials: "GPS",
+    short: "GPS Auto Socorro",
+    message: "Boa noite! Meu carro parou na estrada. Vocês conseguem vir?",
+  },
 ];
 
 /* ------------------------------------------------------------------ globo */
@@ -126,7 +140,7 @@ export type City = {
 };
 
 /**
- * As 10 cidades com página no ar (as mesmas do número em local.ts).
+ * As cidades com página no ar. O número em local.ts conta 12: Frederico Westphalen e Horizontina (01/12) ainda não estão no globo.
  * Coordenadas da sede de cada município, conferidas contra a malha do IBGE.
  */
 export const cities: City[] = [
@@ -208,5 +222,12 @@ export const journeys: Journey[] = [
     source: "google",
     action: scenes[5].query,
     message: "Boa tarde! Vocês atendem com alinhador invisível?",
+  },
+  {
+    scene: 6,
+    city: 7,
+    source: "google",
+    action: scenes[6].query,
+    message: "Boa noite! Meu carro parou na estrada. Vocês conseguem vir?",
   },
 ];

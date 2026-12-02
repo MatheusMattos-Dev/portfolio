@@ -10,6 +10,7 @@ export const topos: Record<string, { topo: string; claro: boolean }> = {
   "encruza": { topo: "#0d0908", claro: false },
   "fagundes": { topo: "#16171c", claro: false },
   "flores": { topo: "#0c1a3d", claro: false },
+  "gps": { topo: "#304467", claro: false },
   "koltermann": { topo: "#121318", claro: false },
   "luvie": { topo: "#f5f2e9", claro: true },
   "maise": { topo: "#241d17", claro: false },

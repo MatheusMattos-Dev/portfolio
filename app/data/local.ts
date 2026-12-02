@@ -110,16 +110,16 @@ export const clients: Client[] = [
     name: "Val Mega Hair",
     niche: "Salão de beleza",
     city: "São Borja",
-    url: "https://val-mega-hair-demo.vercel.app/",
+    url: "https://www.valmegahairsb.com.br/",
     summary:
       "Especialista em mega hair e cor. As transformações reais das clientes aparecem numa galeria interativa, e a avaliação do cabelo é marcada direto no WhatsApp.",
     highlights: ["Galeria de transformações", "Avaliação pelo WhatsApp"],
     delivered: [
+      "Domínio .com.br próprio",
+      "Google Search Console e Google Analytics",
       "Página com as transformações reais das clientes",
       "Avaliação do cabelo marcada direto no WhatsApp",
       "Link na bio do Instagram",
-      "Arte para o story chamando para a página",
-      "Nota e avaliações do Google na página",
     ],
   },
   {
@@ -154,6 +154,23 @@ export const clients: Client[] = [
       "Horário real na página, com o aviso de aberto agora",
       "Abertura animada com o caminho da massagem no corpo",
       "Fotos reais da sala e avaliações do Google",
+    ],
+  },
+  {
+    slug: "gps",
+    name: "GPS Auto Socorro",
+    niche: "Guincho 24h",
+    city: "Santa Rosa",
+    url: "https://www.guinchogps.com.br/",
+    summary:
+      "Guincho 24 horas com plataforma em Santa Rosa. Quem está com o carro parado chama pelo WhatsApp com a mensagem pronta, e a ficha de chamado já manda o serviço, o veículo e a localização.",
+    highlights: ["Domínio próprio", "Ficha de chamado", "Mapa das rotas"],
+    delivered: [
+      "Domínio .com.br próprio",
+      "Google Search Console e sitemap",
+      "Google Analytics contando cada clique no WhatsApp",
+      "Ficha de socorro e de transporte direto no WhatsApp",
+      "Fotos reais dos atendimentos, com as placas desfocadas",
     ],
   },
 ];
@@ -297,21 +314,24 @@ export const examples: LocalSite[] = [
 ];
 
 /**
- * Números conferidos em 29/11/2026 (curl 200 em cada endereço). Atualize quando mudarem.
- * 65 projetos no ar = 52 páginas para negócios (47 exemplos e clientes na Vercel + os
- * domínios da Eficaz, da Eco, da TRN, do Fagundes e da Luvie) + 13 projetos próprios: Solved Scale,
+ * Números conferidos em 02/12/2026 (curl 200 em cada endereço). Atualize quando mudarem.
+ * 70 projetos no ar = 57 páginas para negócios (50 exemplos e clientes na Vercel + os
+ * domínios da Eficaz, da Eco, da TRN, do Fagundes, da Luvie, da Val e da GPS) + 13 projetos próprios: Solved Scale,
  * Avaliação Preventiva, App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
  * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D, Passeio 3D
  * Munich e a página de venda do Prospect IA. O portfólio não conta.
  * Entraram em 23–26/11: Gabriel Opitz, Luvie (com domínio), Tiana Freitas, Maria Centro de Beleza,
  * SM Higienizações, Gabriela Tavares, Marta, JP Guinchos e Aline Massoterapeuta.
- * Cidades das 52 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
- * Santa Maria, Santa Rosa, Caçapava do Sul e São Pedro do Sul.
+ * Entraram em 29/11–01/12: Desentupidora Real, Gold Service, GPS (com domínio), Dra. Fábia Benetti
+ * e J.A Soluções Elétricas. A Val passou para o domínio dela.
+ * Cidades das 57 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
+ * Santa Maria, Santa Rosa, Caçapava do Sul, São Pedro do Sul, Frederico Westphalen e Horizontina.
+ * O globo mostra as 10 primeiras; Frederico Westphalen e Horizontina ainda não estão nele.
  */
 export const stats: { value: number; prefix?: string; label: string; live?: boolean }[] = [
-  { value: 65, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
-  { value: 52, label: "páginas feitas para negócios locais" },
-  { value: 10, label: "cidades, de São Borja a Caçapava do Sul" },
+  { value: 70, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
+  { value: 57, label: "páginas feitas para negócios locais" },
+  { value: 12, label: "cidades, de São Borja a Caçapava do Sul" },
   { value: 5, prefix: "+", label: "anos desenvolvendo para a web" },
 ];
 
