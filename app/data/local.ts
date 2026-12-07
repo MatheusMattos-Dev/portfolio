@@ -140,23 +140,6 @@ export const clients: Client[] = [
     ],
   },
   {
-    slug: "marta",
-    name: "Marta Massoterapia",
-    niche: "Massoterapia",
-    city: "Santa Maria",
-    url: "https://marta-massoterapia-demo.vercel.app/",
-    summary:
-      "Massagem em Camobi, com atendimento até as 21h e no domingo à tarde. A cliente monta a sessão, com a massagem, o foco e o melhor horário, e o pedido chega pronto no WhatsApp.",
-    highlights: ["Monte a sua sessão", "Horário real, até as 21h"],
-    delivered: [
-      "Página com o montador da sessão",
-      "Pedido com massagem, foco e horário direto no WhatsApp",
-      "Horário real na página, com o aviso de aberto agora",
-      "Abertura animada com o caminho da massagem no corpo",
-      "Fotos reais da sala e avaliações do Google",
-    ],
-  },
-  {
     slug: "gps",
     name: "GPS Auto Socorro",
     niche: "Guincho 24h",
@@ -322,6 +305,7 @@ export const examples: LocalSite[] = [
  * Munich e a página de venda do Prospect IA. O portfólio não conta.
  * Entraram em 23–26/11: Gabriel Opitz, Luvie (com domínio), Tiana Freitas, Maria Centro de Beleza,
  * SM Higienizações, Gabriela Tavares, Marta, JP Guinchos e Aline Massoterapeuta.
+ * A Marta saiu da lista de clientes em 07/12, a pedido do Matheus; a página dela segue nos números.
  * Entraram em 29/11–01/12: Desentupidora Real, Gold Service, GPS (com domínio), Dra. Fábia Benetti
  * e J.A Soluções Elétricas. A Val passou para o domínio dela.
  * Cidades das 57 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,

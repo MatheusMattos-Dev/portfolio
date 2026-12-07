@@ -33,7 +33,6 @@ const ramos: Ramo[] = [
   { nome: "Oficina", slug: "trn", frase: "uma oficina", titulo: "da sua oficina.", topo: "#1b1c20", claro: false },
   { nome: "Salão de beleza", slug: "val", frase: "um salão de beleza", titulo: "do seu salão.", topo: "#292219", claro: false },
   { nome: "Odontologia", slug: "luvie", frase: "uma clínica odontológica", titulo: "da sua clínica.", topo: "#f5f2ea", claro: true },
-  { nome: "Massoterapia", slug: "marta", frase: "um espaço de massoterapia", titulo: "do seu espaço.", topo: "#f6f1e9", claro: true },
   { nome: "Contabilidade", slug: "eficaz", frase: "um escritório de contabilidade", titulo: "do seu escritório.", topo: "#f3f2ed", claro: true },
   { nome: "Energia solar", slug: "ecosolar", frase: "uma empresa de energia solar", titulo: "da sua empresa.", topo: "#ffffff", claro: true },
   { nome: "Unhas", slug: "aline", frase: "um espaço de unhas", titulo: "do seu espaço.", topo: "#f8e9e5", claro: true },
