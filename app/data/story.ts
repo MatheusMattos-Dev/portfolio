@@ -122,6 +122,20 @@ export const scenes: Scene[] = [
     short: "GPS Auto Socorro",
     message: "Boa noite! Meu carro parou na estrada. Vocês conseguem vir?",
   },
+  {
+    niche: "Eletricista",
+    query: "eletricista em santa maria",
+    title: "HM Eletricista · Eletricista em Santa Maria",
+    host: "hmeletricista.com.br",
+    snippet: "Instalações, quadros de distribuição e iluminação em LED, para casa, prédio, comércio e indústria.",
+    shot: "/projects/locais/henrique.jpg",
+    alt: "Página da HM Eletricista",
+    cta: [0.148, 0.741],
+    brand: "#8A6200",
+    initials: "HM",
+    short: "HM Eletricista",
+    message: "Oi, Henrique! Quero trocar o quadro de luz. Faz orçamento?",
+  },
 ];
 
 /* ------------------------------------------------------------------ globo */
@@ -140,7 +154,9 @@ export type City = {
 };
 
 /**
- * As cidades com página no ar. O número em local.ts conta 12: Frederico Westphalen e Horizontina (01/12) ainda não estão no globo.
+ * As cidades com página no ar. O número em local.ts conta 19: Frederico Westphalen, Horizontina e as 7 cidades que
+ * entraram em 02/12–08/12 (Cerro Largo, Agudo, Faxinal do Soturno, Santiago, Restinga Sêca, Tapera e Ibirubá) ainda
+ * não estão no globo.
  * Coordenadas da sede de cada município, conferidas contra a malha do IBGE.
  */
 export const cities: City[] = [
@@ -229,5 +245,12 @@ export const journeys: Journey[] = [
     source: "google",
     action: scenes[6].query,
     message: "Boa noite! Meu carro parou na estrada. Vocês conseguem vir?",
+  },
+  {
+    scene: 7,
+    city: 6,
+    source: "google",
+    action: scenes[7].query,
+    message: "Boa tarde! Estou construindo. Vocês fazem a elétrica da obra?",
   },
 ];
