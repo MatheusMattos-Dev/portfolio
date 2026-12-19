@@ -173,6 +173,23 @@ export const clients: Client[] = [
       "Botão de orçamento direto no WhatsApp, com a mensagem pronta",
     ],
   },
+  {
+    slug: "jp",
+    name: "JP Guinchos",
+    niche: "Guincho 24h",
+    city: "Santa Maria",
+    url: "https://www.jpguinchossm.com.br/",
+    summary:
+      "Guincho 24 horas com plataforma em Santa Maria, com base no Km Três. Quem está com o carro parado na rua, muitas vezes com pouca bateria, abre o chamado já na primeira tela: toca no veículo, diz onde ele está e a mensagem sai pronta no WhatsApp.",
+    highlights: ["Domínio próprio", "Chamado na primeira tela", "WhatsApp ou ligação"],
+    delivered: [
+      "Domínio .com.br próprio",
+      "Google Search Console e sitemap",
+      "Google Analytics contando cada chamado no WhatsApp e cada ligação",
+      "Site no perfil do Google",
+      "Chamado pelo WhatsApp no topo, com o veículo e o local",
+    ],
+  },
 ];
 
 export const examples: LocalSite[] = [
@@ -314,30 +331,33 @@ export const examples: LocalSite[] = [
 ];
 
 /**
- * Números conferidos em 09/12/2026 (curl 200 em cada endereço dos 82 projetos da Vercel). Atualize quando mudarem.
- * 81 projetos no ar = 68 páginas para negócios (60 exemplos e clientes na Vercel + os domínios da Eficaz,
- * da Eco, da TRN, do Fagundes, da Luvie, da Val, da GPS e da HM Eletricista) + 13 projetos próprios: Solved Scale,
- * Avaliação Preventiva, App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
- * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D, Passeio 3D
- * Munich e a página de venda do Prospect IA. O portfólio não conta, nem o projeto antigo munich-3d (sem página).
+ * Números conferidos em 19/12/2026 (curl 200 em cada endereço dos 97 projetos da Vercel). Atualize quando mudarem.
+ * 96 projetos no ar = 82 páginas para negócios (as da Vercel, com os domínios da Eficaz, da Eco, da TRN, do Fagundes,
+ * da Luvie, da Val, da GPS, da HM Eletricista e da JP Guinchos no lugar do endereço da Vercel) + 14 projetos próprios:
+ * Solved Scale, Avaliação Preventiva, App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
+ * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D, Passeio 3D Munich, a página de
+ * venda do Prospect IA e a SOS Ferramenta em Casa. O portfólio não conta, nem o projeto antigo munich-3d (sem página).
  * Entraram em 23–26/11: Gabriel Opitz, Luvie (com domínio), Tiana Freitas, Maria Centro de Beleza,
  * SM Higienizações, Gabriela Tavares, Marta, JP Guinchos e Aline Massoterapeuta.
- * A Marta saiu da lista de clientes em 07/12, a pedido do Matheus; depois a página dela saiu do ar (404) e
- * deixou de contar.
+ * A Marta saiu da lista de clientes em 07/12, a pedido do Matheus; depois a página dela saiu do ar e deixou de contar.
  * Entraram em 29/11–01/12: Desentupidora Real, Gold Service, GPS (com domínio), Dra. Fábia Benetti
  * e J.A Soluções Elétricas. A Val passou para o domínio dela.
  * Entraram em 02/12–08/12: Bioma Ritualité, Elizabet da Silva, Xis Tudo, Mecânica São Pedro, Andreia Martinazzo,
  * Ana Patrícia Beauty, Sabor de La Mamma, Camponogara Odontologia, Essenza Atelier, Espaço Marlisa,
  * Suelen Abdallah e Espaço Dellas. A HM Eletricista (Henrique) passou para o domínio dele.
- * Cidades das 68 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
+ * Entraram em 10/12–18/12: Giordana Furini, Carol Decker, Planeja Odonto, Janine Moraes, C&A Beauty Studio,
+ * Júlia Borowsky, Santa Lash, Patricia Andrade, Amanda Klimick, Studio Tamara Unhas, Dra. Iguiane Fontana,
+ * Miriane Oliveira, Espaço Vitta e Bárbara Cordeiro. A JP Guinchos passou para o domínio dela (17/12) e virou cliente.
+ * Cidades das 82 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
  * Santa Maria, Santa Rosa, Caçapava do Sul, São Pedro do Sul, Frederico Westphalen, Horizontina,
- * Cerro Largo, Agudo, Faxinal do Soturno, Santiago, Restinga Sêca, Tapera e Ibirubá.
- * O globo mostra as 10 primeiras; as outras 9 ainda não estão nele.
+ * Cerro Largo, Agudo, Faxinal do Soturno, Santiago, Restinga Sêca, Tapera, Ibirubá, Sarandi, Arroio do Tigre,
+ * Sobradinho, Cachoeira do Sul, São Gabriel, Santa Cruz do Sul, Mata, Carazinho, Farroupilha e Ijuí.
+ * O globo mostra as 10 primeiras; as outras 19 ainda não estão nele.
  */
 export const stats: { value: number; prefix?: string; label: string; live?: boolean }[] = [
-  { value: 81, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
-  { value: 68, label: "páginas feitas para negócios locais" },
-  { value: 19, label: "cidades, de São Borja a Caçapava do Sul" },
+  { value: 96, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
+  { value: 82, label: "páginas feitas para negócios locais" },
+  { value: 29, label: "cidades, de São Borja a Caçapava do Sul" },
   { value: 5, prefix: "+", label: "anos desenvolvendo para a web" },
 ];
 

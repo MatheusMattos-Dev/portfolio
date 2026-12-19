@@ -154,9 +154,8 @@ export type City = {
 };
 
 /**
- * As cidades com página no ar. O número em local.ts conta 19: Frederico Westphalen, Horizontina e as 7 cidades que
- * entraram em 02/12–08/12 (Cerro Largo, Agudo, Faxinal do Soturno, Santiago, Restinga Sêca, Tapera e Ibirubá) ainda
- * não estão no globo.
+ * As cidades com página no ar. O número em local.ts conta 29: Frederico Westphalen, Horizontina e as 17 cidades que
+ * entraram de 02/12 a 18/12 (lista no comentário dos números em local.ts) ainda não estão no globo.
  * Coordenadas da sede de cada município, conferidas contra a malha do IBGE.
  */
 export const cities: City[] = [
