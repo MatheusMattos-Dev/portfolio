@@ -5,7 +5,18 @@ import { topos } from "@/app/data/topos";
 import PhoneReal from "./PhoneReal";
 
 /** Print do computador com o celular por cima e o selo. */
-export function SiteMedia({ site, badge, bordered = true }: { site: LocalSite; badge: "Cliente" | "Exemplo"; bordered?: boolean }) {
+export function SiteMedia({
+  site,
+  badge,
+  bordered = true,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+}: {
+  site: LocalSite;
+  badge: "Cliente" | "Exemplo";
+  bordered?: boolean;
+  /** largura real do print na tela; o cartão grande dos clientes passa a dele */
+  sizes?: string;
+}) {
   // a cor do alto da página no celular, para a barra de status do aparelho continuar a página
   const t = topos[site.slug] ?? { topo: "#111113", claro: false };
   return (
@@ -14,7 +25,9 @@ export function SiteMedia({ site, badge, bordered = true }: { site: LocalSite; b
           src={`/projects/locais/${site.slug}.jpg`}
           alt={`Página ${site.name} no computador`}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes={sizes}
+          // texto miúdo do print borra com a compressão padrão (75)
+          quality={90}
           className="object-cover object-top duration-700 ease-out group-hover:scale-[1.04]"
         />
         <div className="absolute right-4 w-[23%] -bottom-[36%] group-hover:bottom-3 group-hover:-rotate-2 duration-500 ease-out">

@@ -94,7 +94,8 @@ function ClientBlock({ index }: { index: number }) {
         aria-label={`Abrir a página ${c.name}`}
         className={`group block overflow-hidden rounded-lg border dark:border-zinc-800 border-zinc-200 dark:hover:border-zinc-600 hover:border-zinc-300 duration-300 ${flip ? "lg:order-2" : ""}`}
       >
-        <SiteMedia site={c} badge="Cliente" bordered={false} />
+        {/* no computador o print ocupa uns 620 px (coluna 1.25fr); abaixo de lg, a largura toda */}
+        <SiteMedia site={c} badge="Cliente" bordered={false} sizes="(max-width: 1023px) 100vw, 660px" />
       </a>
       <div className={flip ? "lg:order-1" : ""}>
         <p className="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2">
