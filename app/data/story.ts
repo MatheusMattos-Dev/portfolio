@@ -102,7 +102,7 @@ export const scenes: Scene[] = [
     snippet: "Ortodontia, alinhador invisível, implantes e clínica geral, da criança ao adulto. Agende pelo WhatsApp.",
     shot: "/projects/locais/luvie.jpg",
     alt: "Página da Luvie Odontologia",
-    cta: [0.181, 0.734],
+    cta: [0.181, 0.694],
     brand: "#444428",
     initials: "L",
     short: "Luvie",
