@@ -5,6 +5,7 @@ import SiteCard, { SiteMedia } from "./SiteCard";
 import Steps from "./Steps";
 import Counter from "./Counter";
 import ExemploRamo from "./ExemploRamo";
+import AgendaOnline from "./AgendaOnline";
 import { clients, examples, stats, whatsappLink } from "@/app/data/local";
 
 const niches = [
@@ -160,6 +161,8 @@ export default function LocalWork() {
           ))}
         </div>
       </section>
+
+      <AgendaOnline />
 
       <section id="exemplos" className="mt-32 scroll-mt-24">
         <Slide>

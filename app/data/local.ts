@@ -331,10 +331,10 @@ export const examples: LocalSite[] = [
 ];
 
 /**
- * Números conferidos em 19/12/2026 (curl 200 em cada endereço dos 97 projetos da Vercel). Atualize quando mudarem.
- * 96 projetos no ar = 82 páginas para negócios (as da Vercel, com os domínios da Eficaz, da Eco, da TRN, do Fagundes,
+ * Números conferidos em 31/12/2026 (curl 200 em cada endereço dos 106 projetos da Vercel). Atualize quando mudarem.
+ * 105 projetos no ar = 91 páginas para negócios (as da Vercel, com os domínios da Eficaz, da Eco, da TRN, do Fagundes,
  * da Luvie, da Val, da GPS, da HM Eletricista e da JP Guinchos no lugar do endereço da Vercel) + 14 projetos próprios:
- * Solved Scale, Avaliação Preventiva, App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
+ * Solved Scale, Avaliação Preventiva (fora da Vercel), App Master Class (HYROX), HYROX app, oferta HYROX Início de Mês, Take Um,
  * IA no Balcão, Heróis de Crochê, TikTok Shop Studio, Universo Natalino, Passeio 3D, Passeio 3D Munich, a página de
  * venda do Prospect IA e a SOS Ferramenta em Casa. O portfólio não conta, nem o projeto antigo munich-3d (sem página).
  * Entraram em 23–26/11: Gabriel Opitz, Luvie (com domínio), Tiana Freitas, Maria Centro de Beleza,
@@ -348,16 +348,19 @@ export const examples: LocalSite[] = [
  * Entraram em 10/12–18/12: Giordana Furini, Carol Decker, Planeja Odonto, Janine Moraes, C&A Beauty Studio,
  * Júlia Borowsky, Santa Lash, Patricia Andrade, Amanda Klimick, Studio Tamara Unhas, Dra. Iguiane Fontana,
  * Miriane Oliveira, Espaço Vitta e Bárbara Cordeiro. A JP Guinchos passou para o domínio dela (17/12) e virou cliente.
- * Cidades das 82 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
+ * Entraram em 21/12–28/12: Estecontab, Pit Stop Guinchos, Eretec, Chaveiro Papaléguas, Alessandro Eletricista,
+ * Quevedo Soluções, Guincho do Confirmado, Adri Espaço Mulher e Nenicar.
+ * Cidades das 91 páginas: São Borja, Alegrete, Uruguaiana, São Luiz Gonzaga, Itaqui, Santo Ângelo,
  * Santa Maria, Santa Rosa, Caçapava do Sul, São Pedro do Sul, Frederico Westphalen, Horizontina,
  * Cerro Largo, Agudo, Faxinal do Soturno, Santiago, Restinga Sêca, Tapera, Ibirubá, Sarandi, Arroio do Tigre,
- * Sobradinho, Cachoeira do Sul, São Gabriel, Santa Cruz do Sul, Mata, Carazinho, Farroupilha e Ijuí.
- * O globo mostra as 10 primeiras; as outras 19 ainda não estão nele.
+ * Sobradinho, Cachoeira do Sul, São Gabriel, Santa Cruz do Sul, Mata, Carazinho, Farroupilha, Ijuí, Osório, Erechim,
+ * Bento Gonçalves, Guaíba, Sapucaia do Sul, Gravataí, Cachoeirinha e Parobé.
+ * O globo mostra as 10 primeiras; as outras 27 ainda não estão nele.
  */
 export const stats: { value: number; prefix?: string; label: string; live?: boolean }[] = [
-  { value: 96, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
-  { value: 82, label: "páginas feitas para negócios locais" },
-  { value: 29, label: "cidades, de São Borja a Caçapava do Sul" },
+  { value: 105, label: "projetos no ar hoje: sites, apps e páginas de venda", live: true },
+  { value: 91, label: "páginas feitas para negócios locais" },
+  { value: 37, label: "cidades, de São Borja a Osório" },
   { value: 5, prefix: "+", label: "anos desenvolvendo para a web" },
 ];
 
