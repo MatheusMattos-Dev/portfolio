@@ -40,7 +40,7 @@ export function SiteMedia({
           className={`absolute left-3 top-3 text-[11px] uppercase tracking-widest font-medium px-2 py-1 rounded backdrop-blur ${
             badge === "Cliente"
               ? "bg-primary-color text-zinc-900"
-              : "dark:bg-zinc-900/80 bg-white/85 dark:text-zinc-300 text-zinc-700"
+              : "dark:bg-zinc-900/80 bg-white/90 dark:text-zinc-300 text-zinc-700"
           }`}
         >
           {badge}

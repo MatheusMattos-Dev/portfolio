@@ -37,12 +37,12 @@ const ramos: Ramo[] = [
   { nome: "Energia solar", slug: "ecosolar", frase: "uma empresa de energia solar", titulo: "da sua empresa.", topo: "#ffffff", claro: true },
   { nome: "Eletricista", slug: "henrique", frase: "um serviço de eletricista", titulo: "do seu serviço.", topo: "#0b0b0c", claro: false },
   { nome: "Guincho", slug: "jp", frase: "um guincho", titulo: "do seu guincho.", topo: "#252b23", claro: false },
-  { nome: "Unhas", slug: "aline", frase: "um espaço de unhas", titulo: "do seu espaço.", topo: "#f8e9e5", claro: true },
-  { nome: "Pet shop", slug: "mundopet", frase: "um pet shop", titulo: "do seu pet shop.", topo: "#f7efed", claro: true },
-  { nome: "Climatização", slug: "tecnofrio", frase: "uma empresa de climatização", titulo: "da sua empresa.", topo: "#ffffff", claro: true },
-  { nome: "Advocacia", slug: "maise", frase: "um escritório de advocacia", titulo: "do seu escritório.", topo: "#241d17", claro: false },
+  { nome: "Restaurante", slug: "sabor", frase: "um restaurante", titulo: "do seu restaurante.", topo: "#d2d2cc", claro: true },
+  { nome: "Estética", slug: "suelen", frase: "uma clínica de estética", titulo: "da sua clínica.", topo: "#d5c0bf", claro: true },
+  { nome: "Psicologia", slug: "tiana", frase: "um consultório de psicologia", titulo: "do seu consultório.", topo: "#bfacaa", claro: true },
+  { nome: "Climatização", slug: "devargas", frase: "uma empresa de climatização", titulo: "da sua empresa.", topo: "#0a1433", claro: false },
   { nome: "Tatuagem", slug: "natalia", frase: "um estúdio de tatuagem", titulo: "do seu estúdio.", topo: "#f1efeb", claro: true },
-  { nome: "Vidraçaria", slug: "simao", frase: "uma vidraçaria", titulo: "da sua vidraçaria.", topo: "#f3f7f9", claro: true },
+  { nome: "Aulas de música", slug: "gabriel", frase: "uma escola de música", titulo: "das suas aulas.", topo: "#1d1d1e", claro: false },
   { nome: "Outro ramo", slug: "fagundes", frase: "", titulo: "do seu negócio.", topo: "#16171c", claro: false },
 ];
 const titulos = Array.from(new Set(ramos.map((r) => r.titulo)));
