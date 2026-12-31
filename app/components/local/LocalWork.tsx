@@ -68,14 +68,18 @@ export function Stats() {
             {s.prefix && <span className="dark:text-primary-color text-secondary-color">{s.prefix}</span>}
             <Counter value={s.value} />
           </dd>
-          {s.live && (
-            <span className="absolute right-4 top-4 sm:right-5 sm:top-5 inline-flex items-center gap-x-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-widest dark:text-primary-color text-secondary-color">
+          {/* no celular o selo fica numa linha própria acima do número (com três algarismos ele encostava no número) e os
+              outros quadros guardam a mesma altura, para os números seguirem alinhados; do tablet para cima, ele vai para o canto */}
+          {s.live ? (
+            <span className="mb-3 inline-flex h-3.5 items-center gap-x-2 self-start text-[10px] font-medium uppercase tracking-widest dark:text-primary-color text-secondary-color sm:absolute sm:right-5 sm:top-5 sm:mb-0 sm:text-[11px]">
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
                 <span className="absolute inline-flex h-full w-full rounded-full bg-primary-color opacity-60 animate-ping motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary-color" />
               </span>
               No ar
             </span>
+          ) : (
+            <span aria-hidden className="mb-3 block h-3.5 sm:hidden" />
           )}
         </div>
       ))}

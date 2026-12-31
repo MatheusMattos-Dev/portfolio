@@ -155,9 +155,14 @@ h4 {
   }
 }
 
-/* Agenda online: a barra que enche embaixo do passo aberto, enquanto os passos andam sozinhos
-   (a duração vem do componente), e o ponto que leva o agendamento do celular até o painel, uma vez,
-   quando o passo "Pronto" abre. --dx e --dy dizem para onde ele vai: para baixo no celular, para o lado no computador. */
+/* Agenda online
+   - a barra que enche embaixo do passo aberto, enquanto os passos andam sozinhos (a duração vem do componente);
+   - a troca de tela no celular: a nova entra pela direita por cima da anterior, que recua e escurece, como num
+     aplicativo (voltar a um passo faz o contrário). Nunca ficam duas telas transparentes uma sobre a outra;
+   - a página rolando dentro da tela até o que importa no passo (--rolar: quanto, em % da altura do print);
+   - o ponto que leva o agendamento do celular até o painel (--dx e --dy: para o lado no computador, para baixo no celular);
+   - o painel que atualiza: escurece, troca o print por baixo do escuro e acende de novo (--base: o apagado dos passos
+     1 a 3; --chega: quando começa, depois que o ponto chega). */
 .agenda-progresso {
   transform-origin: left center;
   animation-name: agenda-encher;
@@ -170,14 +175,65 @@ h4 {
   to { transform: scaleX(1); }
 }
 
+.agenda-entra { animation: agenda-entra 0.55s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.agenda-sai { animation: agenda-sai 0.55s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.agenda-volta-entra { animation: agenda-volta-entra 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.agenda-volta-sai { animation: agenda-volta-sai 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.agenda-sombra-sai { animation: agenda-sombra 0.55s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.agenda-sombra-volta { animation: agenda-sombra 0.5s cubic-bezier(0.32, 0.72, 0, 1) reverse both; }
+
+@keyframes agenda-entra { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes agenda-sai { from { transform: none; } to { transform: translateX(-28%); } }
+@keyframes agenda-volta-entra { from { transform: translateX(-28%); } to { transform: none; } }
+@keyframes agenda-volta-sai { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes agenda-sombra { from { opacity: 0; } to { opacity: 0.5; } }
+
+.agenda-rolar {
+  animation: agenda-rolar var(--rolar-dur, 1.2s) cubic-bezier(0.45, 0, 0.2, 1) 0.9s both;
+}
+.agenda-rolar-fim { transform: translateY(var(--rolar, 0%)); }
+
+@keyframes agenda-rolar {
+  from { transform: none; }
+  to { transform: translateY(var(--rolar, 0%)); }
+}
+
 .agenda-ponto {
-  animation: agenda-viagem 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: agenda-viagem 0.8s cubic-bezier(0.65, 0, 0.35, 1) var(--ponto-delay, 0s) both;
 }
 
 @keyframes agenda-viagem {
   0% { transform: translate(0, 0); opacity: 0; }
   15%, 80% { opacity: 1; }
   100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
+}
+
+.agenda-painel-chega { animation: agenda-painel-chega 0.75s ease-in-out var(--chega, 0s) both; }
+.agenda-painel-volta { animation: agenda-painel-volta 0.6s ease-in-out both; }
+.agenda-troca-entra { animation: agenda-troca-entra 0.75s linear var(--chega, 0s) both; }
+.agenda-troca-sai { animation: agenda-troca-sai 0.6s linear both; }
+
+@keyframes agenda-painel-chega {
+  0% { opacity: var(--base, 0); }
+  30%, 45% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+@keyframes agenda-painel-volta {
+  0% { opacity: 0; }
+  30%, 45% { opacity: 0.92; }
+  100% { opacity: var(--base, 0); }
+}
+@keyframes agenda-troca-entra { 0%, 37% { opacity: 0; } 38%, 100% { opacity: 1; } }
+@keyframes agenda-troca-sai { 0%, 37% { opacity: 1; } 38%, 100% { opacity: 0; } }
+
+/* a explicação do passo entra subindo de leve a cada troca */
+.agenda-legenda {
+  animation: agenda-legenda 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes agenda-legenda {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ==========================================================================
