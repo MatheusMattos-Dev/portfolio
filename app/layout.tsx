@@ -6,6 +6,7 @@ import { incognito } from "./assets/font/font";
 import { gitlabmono } from "./assets/font/font";
 import Navbar from "./components/global/Navbar";
 import Footer from "./components/global/Footer";
+import RolagemSuave from "./components/global/RolagemSuave";
 import { Providers } from "./providers";
 import { site } from "@/lib/site";
 
@@ -59,6 +60,7 @@ export default function RootLayout({
         className={`${incognito.variable} ${inter.className} ${gitlabmono.variable} dark:bg-zinc-900 bg-white dark:text-white text-zinc-700`}
       >
         <Providers>
+          <RolagemSuave />
           <Navbar />
           {children}
           <Footer />

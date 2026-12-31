@@ -2,7 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+/* Rolagem suave só depois do primeiro gesto (toque, clique, tecla ou roda do
+   mouse); quem liga a classe é components/global/RolagemSuave.tsx. Com "smooth"
+   desde o carregamento, ao recarregar a página parada no meio o Chrome devolvia a
+   posição rolando desde o topo, e os blocos e as fotos piscavam no caminho. */
+html.rolagem-suave {
   scroll-behavior: smooth;
 }
 
